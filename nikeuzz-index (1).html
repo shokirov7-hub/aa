@@ -1,0 +1,1870 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="theme-color" content="#0A0A0A"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>nikeuzz — All Or Nothing Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;900&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ===========================
+   MAIN SITE — STYLES
+   =========================== */
+:root{
+  --gold:#c9a84c;--gold-l:#f0cc70;--gold-d:#9a7a2e;
+  --black:#0a0a0a;--dark:#111111;--dark2:#1a1a1a;--dark3:#222222;--dark4:#2a2a2a;
+  --white:#ffffff;--gray:#888888;--gray2:#555555;--red:#e63946;--tg:#2aabee;--purple:#7b2d8b;
+  --text:#bbbbbb;
+  --r:0.3s cubic-bezier(0.4,0,0.2,1);
+  --r-spring:0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  --header-h:70px;--bottom-nav-h:64px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit;color:inherit}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--black);display:flex;align-items:center;justify-content:center;transition:opacity 0.7s,visibility 0.7s}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{text-align:center;padding:2rem}
+.loader-crown{font-size:4rem;color:var(--gold);display:block;margin-bottom:.8rem;animation:crownPulse 1s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(201,168,76,.6))}
+.loader-text{font-family:'Bebas Neue',cursive;font-size:3rem;letter-spacing:.4em;color:var(--gold);margin-bottom:.3rem}
+.loader-sub{font-size:.6rem;letter-spacing:.3em;color:var(--gray);margin-bottom:2rem;text-transform:uppercase}
+.loader-bar{width:200px;height:2px;background:rgba(201,168,76,.15);border-radius:1px;overflow:hidden;margin:0 auto}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold-d));animation:loadFill 1.8s ease forwards}
+@keyframes crownPulse{0%,100%{opacity:1;transform:scale(1) translateY(0)}50%{opacity:.5;transform:scale(.9) translateY(-5px)}}
+@keyframes loadFill{0%{width:0}100%{width:100%}}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(10,10,10,.97);border-bottom:1px solid rgba(201,168,76,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:var(--r)}
+header.scrolled{border-bottom-color:rgba(201,168,76,.4);box-shadow:0 4px 30px rgba(0,0,0,.6)}
+.header-inner{max-width:1440px;margin:0 auto;padding:0 2rem;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.5rem;transition:transform .3s;flex-shrink:0}
+.logo:hover{transform:scale(1.04)}
+.logo-crown{font-size:1.4rem;color:var(--gold);filter:drop-shadow(0 0 8px rgba(201,168,76,.5))}
+.logo-text{font-family:'Bebas Neue',cursive;font-size:1.6rem;letter-spacing:.15em;color:var(--gold);text-shadow:0 0 20px rgba(201,168,76,.3)}
+#main-nav{display:flex;align-items:center;gap:.1rem;flex:1;justify-content:center}
+.nav-item{position:relative;color:var(--white);font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.6rem .75rem;cursor:pointer;transition:color .3s;display:flex;align-items:center;gap:.3rem;white-space:nowrap}
+.nav-item:hover,.nav-item.active{color:var(--gold)}
+.nav-arrow{font-size:.5rem;transition:transform .3s}
+.nav-item:hover .nav-arrow{transform:rotate(180deg)}
+.nav-item::after{content:'';position:absolute;bottom:4px;left:.75rem;right:.75rem;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:right}
+.nav-item:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-link{display:flex}
+.nav-dropdown{position:absolute;top:calc(100% + 4px);left:0;background:var(--dark2);border:1px solid rgba(201,168,76,.2);min-width:190px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s ease;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.nav-item:hover .nav-dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-dropdown a{display:flex;align-items:center;gap:.7rem;padding:.65rem 1.2rem;color:var(--text);font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid rgba(255,255,255,.04);transition:all .2s}
+.nav-dropdown a i{color:var(--gold);width:14px;font-size:.75rem}
+.nav-dropdown a:hover{color:var(--gold);padding-left:1.6rem;background:rgba(201,168,76,.05)}
+.header-right{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.lang-switcher{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.18);padding:3px;border-radius:4px}
+.lang-btn{padding:.22rem .5rem;font-size:.6rem;font-weight:700;letter-spacing:.08em;color:var(--gray);border-radius:2px;transition:all .2s}
+.lang-btn.active{background:var(--gold);color:var(--black)}
+.lang-btn:hover:not(.active){color:var(--gold);background:rgba(201,168,76,.1)}
+.icon-btn{position:relative;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1rem;border-radius:6px;transition:color .3s,transform .3s,background .2s}
+.icon-btn:hover{color:var(--gold);transform:scale(1.08);background:rgba(201,168,76,.08)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--black);font-size:.55rem;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 3px;display:flex;align-items:center;justify-content:center}
+.burger{display:none}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;flex-direction:column;position:fixed;top:var(--header-h);left:0;right:0;bottom:0;background:var(--dark2);z-index:800;overflow-y:auto;transform:translateX(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.mobile-nav.open{transform:translateX(0)}
+.mob-header{padding:1.2rem 1.2rem 1rem;border-bottom:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:space-between;background:var(--dark3);flex-shrink:0}
+.mob-logo{font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:.15em;color:var(--gold)}
+.mob-lang{display:flex;gap:4px}
+.mob-links{flex:1;padding:.5rem 0}
+.mob-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;color:var(--white);font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.04);transition:all .2s;cursor:pointer}
+.mob-link:hover,.mob-link:active{background:rgba(201,168,76,.06);color:var(--gold)}
+.mob-icon{width:36px;height:36px;border-radius:8px;background:rgba(201,168,76,.12);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.mob-arr{margin-left:auto;font-size:.7rem;color:var(--gray)}
+.mob-tg{color:var(--tg)!important}
+.mob-actions{display:flex;gap:.8rem;padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,.06);background:var(--dark3);flex-shrink:0}
+.mob-action-btn{flex:1;padding:.85rem;border:1px solid rgba(255,255,255,.15);color:var(--white);font-size:.72rem;font-weight:700;letter-spacing:.1em;display:flex;align-items:center;justify-content:center;gap:.5rem;border-radius:6px;transition:all .2s;position:relative}
+.mob-action-btn:active{transform:scale(.97)}
+.mob-action-gold{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.mob-cart-count{position:absolute;top:-6px;right:-6px;background:var(--red);color:var(--white);font-size:.55rem;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 3px;display:flex;align-items:center;justify-content:center}
+
+/* HERO */
+.hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 6s ease}
+.hero-slide.active{opacity:1;transform:scale(1)}
+.hero-slide.prev{opacity:0;transform:scale(.95)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.75) 0%,rgba(10,10,10,.4) 40%,rgba(10,10,10,.85) 100%);z-index:1}
+.hero-particles{position:absolute;inset:0;pointer-events:none;z-index:2}
+.particle{position:absolute;border-radius:50%;background:var(--gold);animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(100vh);opacity:0}10%{opacity:.6}90%{opacity:.6}100%{transform:translateY(-20px);opacity:0}}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:44px;height:44px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.35);color:var(--gold);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .3s;backdrop-filter:blur(6px);border-radius:50%}
+.hero-arrow:hover{background:var(--gold);color:var(--black);transform:translateY(-50%) scale(1.1)}
+.hero-prev{left:1.5rem}
+.hero-next{right:1.5rem}
+.hero-dots{position:absolute;bottom:6rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:.5rem}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:all .3s;border:1px solid rgba(201,168,76,.3)}
+.hero-dot.active{background:var(--gold);width:24px;border-radius:4px}
+.hero-content{position:relative;z-index:5;text-align:center;padding:2rem 1rem}
+.hero-crown{font-size:4rem;color:var(--gold);filter:drop-shadow(0 0 30px rgba(201,168,76,.7));display:block;margin-bottom:.8rem;animation:crownFloat 3s ease-in-out infinite}
+@keyframes crownFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-title{font-family:'Bebas Neue',cursive;font-size:clamp(4rem,11vw,9rem);letter-spacing:.12em;line-height:1;background:linear-gradient(135deg,var(--gold-l) 0%,var(--gold) 50%,var(--gold-d) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 40px rgba(201,168,76,.3))}
+.hero-subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.8rem,4vw,3rem);color:var(--gold-l);letter-spacing:.2em;margin-top:-.3rem}
+.hero-desc{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text);margin:1.2rem 0 2rem}
+.hero-btns{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:2rem}
+.hero-btn-main{display:inline-block;padding:.9rem 2.5rem;border:2px solid var(--gold);color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;position:relative;overflow:hidden;transition:color .35s}
+.hero-btn-main::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+.hero-btn-main:hover::before{transform:scaleX(1);transform-origin:left}
+.hero-btn-main:hover{color:var(--black)}
+.hero-btn-main span,.hero-btn-main{position:relative;z-index:1}
+.hero-btn-tg{width:46px;height:46px;border-radius:50%;background:rgba(42,171,238,.2);border:2px solid rgba(42,171,238,.5);color:var(--tg);font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0}
+.hero-btn-tg:hover{background:var(--tg);color:var(--white);transform:scale(1.1)}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:0}
+.hero-stat{text-align:center;padding:0 1.5rem}
+.hero-stat span{display:block;font-family:'Bebas Neue',cursive;font-size:1.8rem;color:var(--gold);letter-spacing:.05em}
+.hero-stat small{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gray)}
+.hero-stat-div{width:1px;height:35px;background:rgba(255,255,255,.12)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;z-index:10}
+.hero-scroll span{display:block;width:16px;height:16px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);animation:scrollBounce 1.5s ease-in-out infinite}
+.hero-scroll span:nth-child(2){animation-delay:.2s;opacity:.6}
+.hero-scroll span:nth-child(3){animation-delay:.4s;opacity:.3}
+@keyframes scrollBounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(5px)}}
+.animate-in{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.animate-in.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.15s}
+.delay-2{transition-delay:.3s}
+.delay-3{transition-delay:.45s}
+.delay-4{transition-delay:.6s}
+
+/* QUICK CATS */
+.quick-cats{display:none;padding:.8rem 1rem;gap:.6rem;background:var(--dark2);border-bottom:1px solid rgba(255,255,255,.06);overflow-x:auto;scrollbar-width:none}
+.quick-cats::-webkit-scrollbar{display:none}
+.quick-cat{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-decoration:none;flex-shrink:0;min-width:60px}
+.qcat-icon{width:52px;height:52px;border-radius:14px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .2s}
+.quick-cat:active .qcat-icon{transform:scale(.92);background:rgba(201,168,76,.2)}
+.qcat-red{background:rgba(230,57,70,.1)!important;border-color:rgba(230,57,70,.3)!important;color:var(--red)!important}
+.qcat-purple{background:rgba(123,45,139,.1)!important;border-color:rgba(123,45,139,.3)!important;color:var(--purple)!important}
+.qcat-gold{background:rgba(201,168,76,.15)!important;border-color:rgba(201,168,76,.4)!important;color:var(--gold)!important}
+.quick-cat span{font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);white-space:nowrap}
+
+/* SECTIONS */
+.section{padding:4rem 0}
+.dark-section{background:var(--dark)}
+.container{max-width:1440px;margin:0 auto;padding:0 2rem}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:.8rem}
+.section-title-wrap{display:flex;align-items:center;gap:.8rem}
+.section-title{font-family:'Bebas Neue',cursive;font-size:2.5rem;letter-spacing:.08em;line-height:1}
+.gold-title{background:linear-gradient(135deg,var(--gold-l),var(--gold),var(--gold-d));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-count{padding:.2rem .7rem;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);font-size:.6rem;font-weight:700;letter-spacing:.08em;color:var(--gold);border-radius:20px}
+.sale-count{background:rgba(230,57,70,.12);border-color:rgba(230,57,70,.3);color:var(--red)}
+.section-tabs{display:flex;gap:.4rem}
+.tab-btn{padding:.4rem 1rem;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:4px;transition:all .25s}
+.tab-btn:hover,.tab-btn.active{color:var(--gold);border-color:var(--gold);background:rgba(201,168,76,.08)}
+.see-all{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--white);border:1px solid rgba(255,255,255,.2);padding:.45rem 1.1rem;transition:all .25s;border-radius:4px;white-space:nowrap}
+.see-all:hover{border-color:var(--gold);color:var(--gold)}
+
+/* PRODUCT CARD */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:rgba(255,255,255,.03)}
+.product-card{background:var(--dark2);position:relative;overflow:hidden;cursor:pointer;border:1px solid transparent;transition:transform var(--r-spring),border-color .3s,box-shadow .4s}
+.product-card:hover{transform:translateY(-6px) scale(1.015);border-color:rgba(201,168,76,.35);box-shadow:0 16px 50px rgba(0,0,0,.5),0 0 25px rgba(201,168,76,.1)}
+.product-card::before{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-18deg);transition:left .65s ease;z-index:4;pointer-events:none}
+.product-card:hover::before{left:160%}
+.product-card::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--dark2),var(--dark2)) padding-box,linear-gradient(135deg,var(--gold),transparent 50%,var(--gold)) border-box;border:1.5px solid transparent;opacity:0;transition:opacity .4s;pointer-events:none}
+.product-card:hover::after{opacity:1}
+.card-img-wrap{position:relative;overflow:hidden;aspect-ratio:1/1;background:var(--dark3)}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.25,.46,.45,.94)}
+.product-card:hover .card-img-wrap img{transform:scale(1.1)}
+.card-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;z-index:3}
+.product-card:hover .card-overlay{opacity:1}
+.card-overlay-btn{padding:.65rem 1.5rem;background:var(--gold);color:var(--black);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transform:translateY(18px) scale(.9);transition:transform var(--r-spring),background .2s;border:none;cursor:pointer;border-radius:3px}
+.product-card:hover .card-overlay-btn{transform:translateY(0) scale(1)}
+.card-overlay-btn:hover{background:var(--gold-l)}
+.card-badge{position:absolute;top:10px;left:10px;padding:.22rem .55rem;font-size:.58rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;z-index:4;border-radius:3px}
+.badge-new{background:var(--dark);color:var(--white);border:1px solid var(--gold)}
+.badge-percent,.badge-sale{background:var(--red);color:var(--white)}
+.badge-defect{background:var(--purple);color:var(--white)}
+.card-info{padding:.9rem 1rem}
+.card-name{font-size:.78rem;font-weight:500;color:var(--white);margin-bottom:.45rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;transition:color .2s}
+.product-card:hover .card-name{color:var(--gold-l)}
+.card-prices{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.price-new{color:var(--red);font-size:.85rem;font-weight:700}
+.price-old{color:var(--gray);font-size:.72rem;text-decoration:line-through}
+.card-sizes{display:flex;gap:.25rem;flex-wrap:wrap}
+.size-tag{padding:.12rem .4rem;font-size:.58rem;font-weight:600;color:var(--gray);border:1px solid rgba(255,255,255,.1);border-radius:2px;letter-spacing:.04em;transition:all .2s}
+.product-card:hover .size-tag{border-color:rgba(201,168,76,.25);color:var(--gold-d)}
+.reveal{opacity:0;transform:translateY(45px) scale(.97);transition:opacity .6s ease,transform .6s cubic-bezier(.175,.885,.32,1.275)}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+
+/* WISHLIST */
+.wish-btn{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(10,10,10,.72);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);font-size:.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .28s cubic-bezier(.175,.885,.32,1.275);z-index:5;backdrop-filter:blur(6px)}
+.wish-btn:hover{transform:scale(1.15);border-color:#e63946;color:#e63946;background:rgba(230,57,70,.12)}
+.wish-btn.wished{background:rgba(230,57,70,.18);border-color:#e63946;color:#e63946}
+.wish-btn.wished i{animation:heartPop .35s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes heartPop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+.card-wish-btn{opacity:0;transition:opacity .2s,transform .28s cubic-bezier(.175,.885,.32,1.275)}
+.product-card:hover .card-wish-btn{opacity:1}
+.card-wish-btn.wished{opacity:1}
+@media(hover:none){.card-wish-btn{opacity:1!important;width:30px;height:30px;font-size:.8rem}}
+.modal-wish-btn{position:absolute;top:.8rem;right:.8rem;z-index:10;width:40px;height:40px;font-size:1rem;background:rgba(10,10,10,.7);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .28s ease;backdrop-filter:blur(6px)}
+.modal-wish-btn:hover{color:#e63946;border-color:#e63946;transform:scale(1.1)}
+.modal-wish-btn.wished{color:#e63946;border-color:#e63946;background:rgba(230,57,70,.15)}
+
+/* CAT BANNER */
+.cat-banner{display:grid;grid-template-columns:repeat(3,1fr);height:460px}
+.cat-item{position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:flex-end;padding:2rem}
+.cat-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .7s ease}
+.cat-item:hover .cat-bg{transform:scale(1.07)}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.75) 100%)}
+.cat-content{position:relative;z-index:2}
+.cat-label{display:block;font-family:'Bebas Neue',cursive;font-size:2.8rem;letter-spacing:.2em;color:rgba(255,255,255,.3);transition:color .35s,letter-spacing .35s}
+.cat-item:hover .cat-label{color:rgba(255,255,255,.95);letter-spacing:.35em}
+.cat-content small{display:block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,0);transition:color .35s}
+.cat-item:hover .cat-content small{color:var(--gold)}
+
+/* CART */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);opacity:0;visibility:hidden;z-index:1100;transition:opacity .35s,visibility .35s;backdrop-filter:blur(4px)}
+.cart-overlay.active{opacity:1;visibility:visible}
+.cart-sidebar{position:fixed;top:0;right:-100%;width:min(420px,100vw);height:100vh;height:100dvh;background:var(--dark2);z-index:1200;display:flex;flex-direction:column;transition:right .4s cubic-bezier(.4,0,.2,1);border-left:1px solid rgba(201,168,76,.18)}
+.cart-sidebar.open{right:0}
+.cart-header{padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--dark3)}
+.cart-title-wrap{display:flex;align-items:center;gap:.7rem}
+.cart-icon-big{width:36px;height:36px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.cart-header h3{font-family:'Bebas Neue',cursive;font-size:1.5rem;letter-spacing:.12em;color:var(--gold)}
+.close-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.06);color:var(--gray);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.close-btn:hover{background:rgba(255,255,255,.12);color:var(--white)}
+.cart-items{flex:1;overflow-y:auto;padding:.8rem}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:.8rem}
+.cart-empty-icon{width:70px;height:70px;border-radius:50%;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:rgba(201,168,76,.4)}
+.cart-empty p{font-size:.85rem;color:var(--gray);font-weight:500}
+.cart-empty span{font-size:.72rem;color:var(--gray2);letter-spacing:.05em}
+.cart-item-row{display:flex;gap:.8rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.06);animation:slideIn .3s ease;position:relative}
+@keyframes slideIn{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:translateX(0)}}
+.cart-item-img{width:68px;height:68px;object-fit:cover;flex-shrink:0;background:var(--dark3);border-radius:4px}
+.cart-item-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.25rem}
+.cart-item-name{font-size:.72rem;font-weight:500;margin-bottom:.3rem;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cart-item-size{font-size:.62rem;color:var(--gray);margin-bottom:.4rem}
+.cart-item-price{font-size:.82rem;font-weight:700;color:var(--red)}
+.cart-item-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:.3rem}
+.cart-qty-wrap{display:flex;align-items:center;border:1px solid rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
+.cart-qty-btn{width:28px;height:28px;font-size:1rem;font-weight:700;color:var(--white);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cart-qty-btn:hover{background:rgba(201,168,76,.15);color:var(--gold)}
+.cart-qty-val{width:30px;text-align:center;font-size:.82rem;font-weight:700}
+.cart-item-remove{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:58px;padding:.5rem .4rem;border:1px solid rgba(230,57,70,.3);border-radius:8px;color:#e63946;background:rgba(230,57,70,.07);font-size:.75rem;font-weight:600;letter-spacing:.03em;cursor:pointer;transition:all .25s;align-self:center;flex-shrink:0}
+.cart-item-remove i{font-size:1rem;margin-bottom:1px}
+.cart-item-remove span{font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.cart-item-remove:hover{background:rgba(230,57,70,.18);border-color:#e63946;transform:scale(1.04)}
+.cart-footer{padding:1rem 1.2rem;border-top:1px solid rgba(255,255,255,.07);flex-shrink:0;background:var(--dark3)}
+.cart-total{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+.cart-total-price{color:var(--gold);font-size:1.1rem;font-weight:700}
+.btn-checkout{width:100%;padding:.9rem;background:var(--gold);color:var(--black);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.6rem;border-radius:6px;transition:all .25s;margin-bottom:.5rem}
+.btn-checkout:hover{background:var(--gold-l);transform:translateY(-1px)}
+.btn-checkout:active{transform:scale(.98)}
+.btn-clear{width:100%;padding:.65rem;font-size:.65rem;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;text-align:center;border:1px solid rgba(255,255,255,.08);border-radius:6px;transition:all .2s}
+.btn-clear:hover{color:var(--red);border-color:rgba(230,57,70,.3)}
+
+/* SEARCH */
+.search-overlay{position:fixed;inset:0;background:rgba(10,10,10,.98);z-index:1300;display:flex;align-items:flex-start;justify-content:center;padding-top:6rem;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.search-overlay.active{opacity:1;visibility:visible}
+.search-close-btn{position:absolute;top:1.2rem;right:1.2rem;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.07);color:var(--gray);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.search-close-btn:hover{background:rgba(255,255,255,.12);color:var(--white)}
+.search-inner{width:min(680px,92vw)}
+.search-logo{font-family:'Bebas Neue',cursive;font-size:1.2rem;letter-spacing:.25em;color:var(--gold);text-align:center;margin-bottom:.5rem}
+.search-inner h2{font-family:'Bebas Neue',cursive;font-size:1.8rem;letter-spacing:.15em;color:var(--white);margin-bottom:1.5rem;text-align:center}
+.search-input-wrap{position:relative;margin-bottom:1.5rem;display:flex;align-items:center;background:var(--dark2);border:1px solid rgba(201,168,76,.35);border-radius:8px;overflow:hidden;transition:border-color .3s}
+.search-input-wrap:focus-within{border-color:var(--gold)}
+.search-icon{position:absolute;left:1rem;color:var(--gold);font-size:.9rem;pointer-events:none}
+.search-input-wrap input{flex:1;background:transparent;color:var(--white);font-family:'Montserrat',sans-serif;font-size:1rem;padding:1rem 3rem 1rem 2.8rem;outline:none;border:none}
+.search-clear{padding:.5rem .8rem;color:var(--gray);transition:color .2s}
+.search-clear:hover{color:var(--white)}
+.search-results{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-height:60vh;overflow-y:auto;padding-right:4px}
+.search-no-results{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:3rem 0;color:var(--gray)}
+.search-no-results i{font-size:2rem;opacity:.4}
+.search-no-results p{font-size:.85rem;letter-spacing:.08em}
+
+/* MODAL */
+.product-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);opacity:0;visibility:hidden;z-index:1400;transition:opacity .3s,visibility .3s;backdrop-filter:blur(5px)}
+.product-overlay.active{opacity:1;visibility:visible}
+.product-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-55%) scale(.9);width:min(960px,95vw);max-height:90vh;overflow-y:auto;background:var(--dark2);z-index:1500;opacity:0;visibility:hidden;transition:all .4s cubic-bezier(.4,0,.2,1);border:1px solid rgba(201,168,76,.2);border-radius:4px}
+.product-modal.active{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.modal-drag-bar{display:none;width:36px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin:10px auto 0}
+.close-modal{position:absolute;top:.8rem;right:.8rem;z-index:10;width:34px;height:34px;background:rgba(255,255,255,.07);border-radius:50%;color:var(--gray);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.close-modal:hover{background:var(--gold);color:var(--black)}
+.modal-inner{display:grid;grid-template-columns:1fr 1fr}
+.modal-main-img{position:relative;aspect-ratio:1/1;background:var(--dark3);overflow:hidden}
+.modal-main-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.modal-main-img:hover img{transform:scale(1.04)}
+.modal-img-overlay{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-end;padding:.8rem}
+.modal-badge{position:absolute;top:1rem;left:1rem;padding:.25rem .6rem;font-size:.62rem;font-weight:700;text-transform:uppercase;border-radius:3px}
+.modal-info{padding:2rem 1.8rem;display:flex;flex-direction:column;gap:.85rem;overflow-y:auto}
+.modal-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.modal-tag{padding:.18rem .55rem;font-size:.58rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.25);border-radius:3px}
+#modal-title{font-size:1.15rem;font-weight:700;line-height:1.3}
+.modal-price-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.modal-new-price{font-size:1.5rem;font-weight:700;color:var(--red)}
+.modal-old-price{font-size:.95rem;color:var(--gray);text-decoration:line-through}
+.modal-discount{padding:.2rem .55rem;background:rgba(230,57,70,.15);color:var(--red);font-size:.65rem;font-weight:700;border-radius:20px}
+.modal-size-section{display:flex;flex-direction:column;gap:.5rem}
+.modal-size-header{display:flex;align-items:center;justify-content:space-between}
+.modal-size-label{font-size:.68rem;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.modal-sizes{display:flex;flex-wrap:wrap;gap:.4rem}
+.modal-size{padding:.38rem .85rem;font-size:.7rem;font-weight:600;color:var(--text);border:1px solid rgba(255,255,255,.12);transition:all .2s;cursor:pointer;border-radius:4px;letter-spacing:.05em}
+.modal-size.selected{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.1)}
+.modal-size:hover{border-color:var(--gold);color:var(--gold)}
+.modal-desc{font-size:.76rem;color:var(--gray);line-height:1.65}
+.modal-actions{display:flex;align-items:center;gap:.7rem}
+.qty-wrap{display:flex;align-items:center;border:1px solid rgba(255,255,255,.15);border-radius:6px;overflow:hidden;flex-shrink:0}
+.qty-btn{width:38px;height:42px;font-size:1.2rem;color:var(--white);transition:background .2s}
+.qty-btn:hover{background:rgba(255,255,255,.07)}
+#qty-val{width:38px;text-align:center;font-size:.9rem;font-weight:600}
+.btn-add-cart{flex:1;padding:.9rem 1.2rem;background:var(--gold);color:var(--black);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.5rem;border-radius:6px;transition:all .25s}
+.btn-add-cart:hover{background:var(--gold-l);transform:translateY(-1px)}
+.btn-add-cart:active{transform:scale(.98)}
+.btn-order-tg{width:100%;padding:.82rem;background:transparent;border:1px solid var(--tg);color:var(--tg);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.5rem;border-radius:6px;transition:all .25s}
+.btn-order-tg:hover{background:var(--tg);color:var(--white)}
+.modal-features{display:flex;gap:.5rem;flex-wrap:wrap}
+.modal-feature{display:flex;align-items:center;gap:.4rem;font-size:.62rem;color:var(--gray);letter-spacing:.04em}
+.modal-feature i{color:var(--gold);font-size:.7rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%) translateY(30px);background:var(--dark3);border:1px solid rgba(201,168,76,.3);color:var(--white);padding:.75rem 1.5rem;font-size:.75rem;font-weight:600;letter-spacing:.06em;z-index:9999;opacity:0;transition:all .3s cubic-bezier(.4,0,.2,1);pointer-events:none;white-space:nowrap;border-radius:30px;display:flex;align-items:center;gap:.5rem}
+.toast i{color:var(--gold)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* TG BANNER */
+.tg-banner{background:linear-gradient(135deg,#050b14 0%,#0a1929 50%,#050b14 100%);padding:3rem 0;border-top:1px solid rgba(42,171,238,.15);border-bottom:1px solid rgba(42,171,238,.15);position:relative;overflow:hidden}
+.tg-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:rgba(42,171,238,.06);filter:blur(60px);pointer-events:none}
+.tg-banner-inner{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;justify-content:center;text-align:center;position:relative;z-index:1}
+.tg-icon-wrap{width:70px;height:70px;border-radius:50%;background:rgba(42,171,238,.15);border:2px solid rgba(42,171,238,.4);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--tg);animation:tgPulse 2.5s ease-in-out infinite;flex-shrink:0}
+@keyframes tgPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(42,171,238,.3)}50%{transform:scale(1.05);box-shadow:0 0 0 12px rgba(42,171,238,0)}}
+.tg-text h3{font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
+.tg-text p{font-size:.78rem;color:var(--gray)}
+.btn-tg-big{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 2rem;background:var(--tg);color:var(--white);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;border-radius:6px;flex-shrink:0}
+.btn-tg-big:hover{background:#1a98d5;transform:translateY(-2px);box-shadow:0 8px 25px rgba(42,171,238,.3)}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid rgba(201,168,76,.12)}
+.footer-top{max-width:1440px;margin:0 auto;padding:3.5rem 2rem;display:grid;grid-template-columns:1.5fr 1.5fr 1fr 1fr;gap:2.5rem}
+.footer-brand .footer-logo{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.footer-slogan{font-size:.72rem;color:var(--gray);font-style:italic;letter-spacing:.1em;margin-bottom:1rem}
+.footer-tg-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;background:rgba(42,171,238,.1);border:1px solid rgba(42,171,238,.3);color:var(--tg);font-size:.7rem;font-weight:600;border-radius:4px;transition:all .2s}
+.footer-tg-btn:hover{background:var(--tg);color:var(--white)}
+.footer-col h4{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.footer-col a,.footer-col p{display:block;font-size:.75rem;color:var(--text);margin-bottom:.5rem;transition:color .2s,padding-left .2s;line-height:1.5}
+.footer-col a:hover{color:var(--gold);padding-left:4px}
+.footer-badges{border-top:1px solid rgba(255,255,255,.05);max-width:1440px;margin:0 auto;padding:1.8rem 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.badge-item{display:flex;align-items:flex-start;gap:.85rem}
+.badge-item i{color:var(--gold);font-size:1.4rem;margin-top:.1rem;flex-shrink:0}
+.badge-item b{display:block;font-size:.75rem;font-weight:600;margin-bottom:.2rem}
+.badge-item span{font-size:.68rem;color:var(--gray);line-height:1.4}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.05);max-width:1440px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;font-size:.68rem;color:var(--gray)}
+.footer-tg-link{color:var(--gold)!important;transition:opacity .2s}
+.footer-tg-link:hover{opacity:.75}
+.admin-secret-btn{background:none;border:none;cursor:pointer;font-size:.42rem;letter-spacing:.2em;color:rgba(255,255,255,.05);font-family:inherit;text-transform:uppercase;padding:.2rem .4rem;transition:color .4s}
+.admin-secret-btn:hover{color:rgba(255,255,255,.18)}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none!important}
+body{padding-bottom:0!important}
+
+/* MOB ICON COLORS */
+.mob-icon-red{background:rgba(230,57,70,.12)!important;color:var(--red)!important}
+.mob-icon-purple{background:rgba(123,45,139,.12)!important;color:var(--purple)!important}
+.burger{display:none!important}
+#mobile-nav{display:none!important}
+
+/* RESPONSIVE */
+@media(min-width:768px) and (max-width:1024px){
+  :root{--header-h:64px}
+  .header-inner{padding:0 1.5rem}
+  #main-nav{gap:0}
+  .nav-item{font-size:.6rem;padding:.5rem .6rem}
+  .logo-text{font-size:1.4rem}
+  .hero-title{font-size:clamp(3.5rem,9vw,7rem)}
+  .hero-subtitle{font-size:clamp(1.6rem,4vw,2.5rem)}
+  .hero-crown{font-size:3.5rem}
+  .quick-cats{display:flex}
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+  .container{padding:0 1.5rem}
+  .section{padding:3rem 0}
+  .section-title{font-size:2.2rem}
+  .cat-banner{height:340px}
+  .cat-label{font-size:2.2rem}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem;padding:2.5rem 1.5rem}
+  .footer-badges{grid-template-columns:repeat(2,1fr);padding:1.5rem}
+  .modal-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:767px){
+  :root{--header-h:58px}
+  #main-nav{display:none}
+  .mobile-nav{display:flex}
+  .quick-cats{display:flex}
+  .header-inner{padding:0 1rem}
+  .logo-text{font-size:1.4rem}
+  .icon-btn{width:32px;height:32px;font-size:.9rem}
+  .header-right{gap:.3rem}
+  .hero-title{font-size:clamp(3rem,14vw,5.5rem)}
+  .hero-subtitle{font-size:clamp(1.4rem,6vw,2rem)}
+  .hero-crown{font-size:3rem}
+  .hero-desc{font-size:.7rem;letter-spacing:.12em;margin:1rem 0 1.5rem}
+  .hero-btns{gap:.7rem;margin-bottom:1.5rem}
+  .hero-btn-main{padding:.75rem 1.8rem;font-size:.72rem}
+  .hero-stat{padding:0 1rem}
+  .hero-stat span{font-size:1.5rem}
+  .hero-arrow{width:36px;height:36px;font-size:.8rem}
+  .hero-prev{left:.6rem}
+  .hero-next{right:.6rem}
+  .hero-dots{bottom:3.5rem}
+  .hero-scroll{bottom:1.8rem}
+  .section{padding:2.5rem 0}
+  .container{padding:0 1rem}
+  .section-title{font-size:1.8rem}
+  .tab-btn{flex:1;text-align:center;padding:.38rem .5rem;font-size:.62rem}
+  .section-tabs{width:100%}
+  .products-grid{grid-template-columns:repeat(2,1fr);background:none;gap:1px}
+  .card-info{padding:.65rem .7rem}
+  .card-name{font-size:.68rem}
+  .price-new{font-size:.78rem}
+  .card-sizes{display:none}
+  .cat-banner{grid-template-columns:1fr;height:auto}
+  .cat-item{height:170px;padding:1.2rem}
+  .cat-label{font-size:2.2rem;letter-spacing:.15em}
+  .footer-top{grid-template-columns:1fr 1fr;gap:1.5rem;padding:2rem 1rem}
+  .footer-brand{grid-column:1/-1}
+  .footer-badges{grid-template-columns:1fr 1fr;padding:1.2rem 1rem;gap:1rem}
+  .footer-bottom{flex-direction:column;gap:.4rem;text-align:center;padding:.8rem 1rem}
+  .tg-banner{padding:2rem 0}
+  .tg-banner-inner{gap:1.2rem;flex-direction:column}
+  .cart-sidebar{width:100vw;right:-100vw;border-left:none}
+  .search-overlay{padding-top:4rem}
+  .search-results{grid-template-columns:repeat(2,1fr)}
+  .product-modal{position:fixed;top:auto;left:0;right:0;bottom:0;width:100vw;max-height:92svh;border-radius:16px 16px 0 0;transform:translateY(100%)!important;border:none;border-top:1px solid rgba(201,168,76,.2)}
+  .product-modal.active{transform:translateY(0)!important}
+  .modal-drag-bar{display:block}
+  .modal-inner{grid-template-columns:1fr;max-height:calc(92svh - 60px);overflow-y:auto}
+  .modal-main-img{aspect-ratio:16/9;max-height:260px}
+  .modal-info{padding:1.2rem 1rem;gap:.7rem}
+  #modal-title{font-size:.95rem}
+  .modal-new-price{font-size:1.2rem}
+  .modal-size{padding:.32rem .7rem;font-size:.65rem}
+  .cart-item-remove{min-width:52px;padding:.45rem .3rem}
+  .toast{bottom:1rem}
+}
+@media(max-width:480px){
+  .hero-title{font-size:clamp(2.5rem,17vw,4.5rem)}
+  .hero-stat{padding:0 .7rem}
+  .hero-stat span{font-size:1.3rem}
+  .section-title{font-size:1.6rem}
+  .footer-badges{grid-template-columns:1fr 1fr}
+}
+@media(max-width:360px){
+  .logo-text{font-size:1.2rem}
+  .hero-title{font-size:clamp(2rem,18vw,4rem)}
+  .hero-btns{flex-direction:column;gap:.6rem}
+  .footer-badges{grid-template-columns:1fr}
+}
+@media(hover:none) and (pointer:coarse){
+  .card-overlay{display:none}
+  .hero-btn-main::before{display:none}
+  .hero-btn-main:active{background:var(--gold);color:var(--black)}
+  .product-card:hover{transform:none;border-color:transparent;box-shadow:none}
+  .product-card::before,.product-card::after{display:none}
+  .product-card:active{opacity:.8;transform:scale(.97)}
+  .cat-item:hover .cat-bg{transform:none}
+}
+@media(max-width:767px) and (orientation:landscape){
+  .hero{min-height:100vw}
+  .hero-content{padding:1rem}
+  .hero-crown{font-size:2.5rem;margin-bottom:.3rem}
+  .hero-stats{display:none}
+  .hero-desc{margin:.6rem 0 1rem}
+}
+
+/* ============================================================
+   ADMIN PANEL STYLES (inside same file)
+   ============================================================ */
+#admin-overlay{position:fixed;inset:0;z-index:99999;display:none;background:var(--black)}
+#admin-overlay.open{display:flex;flex-direction:column}
+
+/* Admin Login */
+.adm-login{position:fixed;inset:0;z-index:100000;background:radial-gradient(ellipse at center,#1a1200 0%,#0a0a0a 70%);display:flex;align-items:center;justify-content:center}
+.adm-login-box{width:min(400px,92vw);background:var(--dark2);border:1px solid rgba(201,168,76,.25);padding:2.5rem 2rem;position:relative;overflow:hidden}
+.adm-login-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.adm-login-logo{text-align:center;margin-bottom:2rem}
+.adm-login-logo .adm-crown{font-size:3rem;color:var(--gold);display:block;filter:drop-shadow(0 0 20px rgba(201,168,76,.6));animation:crownPulse 2s ease-in-out infinite}
+.adm-login-logo h2{font-family:'Bebas Neue',cursive;font-size:2rem;letter-spacing:.2em;color:var(--gold);margin-top:.3rem}
+.adm-login-logo p{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-top:.2rem}
+.adm-field{margin-bottom:1.1rem}
+.adm-field label{display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:.45rem}
+.adm-field input{width:100%;padding:.82rem 1rem;background:var(--dark3);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:'Montserrat',sans-serif;font-size:.85rem;outline:none;transition:border-color .2s;border-radius:3px}
+.adm-field input:focus{border-color:var(--gold)}
+.adm-login-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));color:var(--black);font-family:'Bebas Neue',cursive;font-size:1.2rem;letter-spacing:.2em;border:none;cursor:pointer;transition:all .3s;margin-top:.5rem;border-radius:3px}
+.adm-login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(201,168,76,.3)}
+.adm-login-btn:active{transform:scale(.98)}
+.adm-login-err{margin-top:.8rem;padding:.65rem 1rem;background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.3);color:var(--red);font-size:.7rem;text-align:center;letter-spacing:.04em;display:none;border-radius:3px}
+.adm-login-close{position:absolute;top:.7rem;right:.7rem;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06);color:var(--gray);font-size:.8rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.adm-login-close:hover{background:rgba(255,255,255,.12);color:var(--white)}
+
+/* Admin Main */
+.adm-main{display:none;width:100%;height:100vh;overflow:hidden;flex-direction:column}
+.adm-main.open{display:flex}
+.adm-topbar{height:54px;background:rgba(10,10,10,.98);border-bottom:1px solid rgba(201,168,76,.15);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;flex-shrink:0;backdrop-filter:blur(16px)}
+.adm-topbar-logo{font-family:'Bebas Neue',cursive;font-size:1.3rem;letter-spacing:.15em;color:var(--gold);display:flex;align-items:center;gap:.4rem;margin-right:1rem}
+.adm-tab-btn{padding:.4rem .9rem;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);border:1px solid transparent;border-radius:4px;transition:all .2s;cursor:pointer}
+.adm-tab-btn:hover,.adm-tab-btn.active{color:var(--gold);border-color:rgba(201,168,76,.3);background:rgba(201,168,76,.07)}
+.adm-topbar-right{margin-left:auto;display:flex;align-items:center;gap:.7rem}
+.adm-live{display:flex;align-items:center;gap:.4rem;font-size:.6rem;color:#2ec27e;letter-spacing:.08em}
+.adm-live::before{content:'';width:6px;height:6px;border-radius:50%;background:#2ec27e;animation:livePulse 1.5s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.adm-refresh{padding:.35rem .8rem;border:1px solid rgba(201,168,76,.25);color:var(--gold);font-size:.6rem;font-weight:600;letter-spacing:.08em;border-radius:4px;transition:all .2s;cursor:pointer}
+.adm-refresh:hover{background:rgba(201,168,76,.1)}
+.adm-logout{padding:.35rem .8rem;border:1px solid rgba(230,57,70,.3);color:var(--red);font-size:.6rem;font-weight:600;letter-spacing:.08em;border-radius:4px;transition:all .2s;cursor:pointer}
+.adm-logout:hover{background:rgba(230,57,70,.1)}
+.adm-body{flex:1;overflow-y:auto;padding:1.5rem}
+
+/* Stat cards */
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.2rem}
+.adm-card{background:var(--dark2);border:1px solid rgba(201,168,76,.1);padding:1.1rem;position:relative;overflow:hidden;transition:border-color .3s,transform .2s;border-radius:3px}
+.adm-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-2px)}
+.adm-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
+.adm-card:hover::before{opacity:1}
+.adm-card-icon{width:38px;height:38px;border-radius:7px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.95rem;margin-bottom:.7rem}
+.adm-card-icon.g{background:rgba(46,194,126,.1);border-color:rgba(46,194,126,.2);color:#2ec27e}
+.adm-card-icon.r{background:rgba(230,57,70,.1);border-color:rgba(230,57,70,.2);color:var(--red)}
+.adm-card-icon.b{background:rgba(42,171,238,.1);border-color:rgba(42,171,238,.2);color:var(--tg)}
+.adm-val{font-family:'Bebas Neue',cursive;font-size:1.9rem;letter-spacing:.05em;color:var(--white);line-height:1}
+.adm-lbl{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-top:.25rem}
+.adm-sub{font-size:.62rem;color:#2ec27e;margin-top:.25rem}
+.adm-sub.r{color:var(--red)}
+.adm-sub.gr{color:var(--gray)}
+
+/* Charts */
+.adm-charts{display:grid;grid-template-columns:1fr 280px;gap:.9rem;margin-bottom:1.2rem}
+.adm-chart-box{background:var(--dark2);border:1px solid rgba(201,168,76,.1);padding:1.1rem;border-radius:3px}
+.adm-chart-box h3{font-family:'Bebas Neue',cursive;font-size:1rem;letter-spacing:.1em;color:var(--gold);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.adm-chart-wrap{position:relative;height:200px}
+.adm-pies{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.2rem}
+.adm-pie-box{background:var(--dark2);border:1px solid rgba(201,168,76,.1);padding:1.1rem;border-radius:3px}
+.adm-pie-box h3{font-family:'Bebas Neue',cursive;font-size:.9rem;letter-spacing:.1em;color:var(--gold);margin-bottom:.7rem}
+.adm-pie-wrap{height:150px;position:relative}
+
+/* Brand bars */
+.adm-brand-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.adm-brand-name{font-size:.62rem;font-weight:600;color:var(--text);min-width:65px}
+.adm-bar-wrap{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.adm-bar{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:3px;transition:width .8s ease}
+.adm-bar-cnt{font-size:.58rem;color:var(--gray);min-width:22px;text-align:right}
+
+/* Table */
+.adm-table-box{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:3px;margin-bottom:1rem}
+.adm-table-head{padding:.8rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between}
+.adm-table-head h3{font-family:'Bebas Neue',cursive;font-size:1rem;letter-spacing:.1em;color:var(--gold)}
+.adm-cnt-badge{padding:.12rem .5rem;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);font-size:.56rem;color:var(--gold);font-weight:700;border-radius:20px}
+.adm-tbl{width:100%;border-collapse:collapse;font-size:.65rem}
+.adm-tbl th{padding:.55rem .9rem;text-align:left;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);background:rgba(0,0,0,.3);border-bottom:1px solid rgba(255,255,255,.05)}
+.adm-tbl td{padding:.65rem .9rem;border-bottom:1px solid rgba(255,255,255,.03);color:var(--text);vertical-align:middle}
+.adm-tbl tr:hover td{background:rgba(201,168,76,.03);color:var(--white)}
+.adm-tbl tr:last-child td{border-bottom:none}
+.adm-device-badge{padding:.15rem .45rem;font-size:.52rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:3px;display:inline-block}
+.badge-mobile{background:rgba(42,171,238,.15);color:var(--tg)}
+.badge-desktop{background:rgba(201,168,76,.15);color:var(--gold)}
+.badge-tablet{background:rgba(46,194,126,.15);color:#2ec27e}
+.adm-ip{font-family:monospace;font-size:.63rem;color:var(--gold-d)}
+.adm-time{color:var(--gray);font-size:.6rem}
+
+/* Orders */
+.adm-order-item{background:var(--dark3);border:1px solid rgba(255,255,255,.05);padding:.9rem 1.1rem;margin-bottom:.5rem;border-radius:3px;display:flex;align-items:flex-start;gap:1rem}
+.adm-order-total{font-family:'Bebas Neue',cursive;font-size:1.3rem;color:var(--gold);letter-spacing:.05em}
+.adm-order-id{font-family:monospace;font-size:.6rem;color:var(--gray);margin-bottom:.2rem}
+.adm-order-tag{display:inline-block;margin:.12rem .18rem;padding:.1rem .38rem;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.15);font-size:.55rem;color:var(--gold-d);letter-spacing:.04em}
+
+/* Empty */
+.adm-empty{text-align:center;padding:2.5rem;color:var(--gray)}
+.adm-empty i{font-size:2rem;opacity:.22;display:block;margin-bottom:.6rem}
+.adm-empty p{font-size:.75rem;letter-spacing:.05em}
+
+/* Responsive admin */
+@media(max-width:900px){
+  .adm-stats{grid-template-columns:repeat(2,1fr)}
+  .adm-charts{grid-template-columns:1fr}
+  .adm-pies{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .adm-topbar{gap:.4rem;padding:0 .8rem}
+  .adm-topbar-logo{font-size:1rem;margin-right:.3rem}
+  .adm-tab-btn{font-size:.55rem;padding:.35rem .55rem}
+  .adm-body{padding:.8rem}
+  .adm-stats{grid-template-columns:repeat(2,1fr);gap:.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-crown">♛</div>
+    <div class="loader-text">nikeuzz</div>
+    <div class="loader-sub">ALL OR NOTHING SHOP</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- CART OVERLAY & SIDEBAR -->
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="cart-sidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <div class="cart-title-wrap">
+      <span class="cart-icon-big"><i class="fas fa-shopping-bag"></i></span>
+      <h3 data-i18n="cart">КОРЗИНА</h3>
+    </div>
+    <button id="close-cart" class="close-btn"><i class="fas fa-times"></i></button>
+  </div>
+  <div id="cart-items" class="cart-items">
+    <div class="cart-empty">
+      <div class="cart-empty-icon"><i class="fas fa-shopping-bag"></i></div>
+      <p data-i18n="cart_empty">В корзине нет товаров.</p>
+      <span data-i18n="cart_empty_sub">Добавьте что-нибудь!</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span data-i18n="total">ИТОГО</span>
+      <span id="cart-total-price" class="cart-total-price">0 сум</span>
+    </div>
+    <button class="btn-checkout" id="checkout-btn">
+      <i class="fab fa-telegram"></i>
+      <span data-i18n="checkout">ОФОРМИТЬ ЗАКАЗ</span>
+    </button>
+    <button class="btn-clear" id="clear-cart-btn"><span data-i18n="clear_cart">Очистить корзину</span></button>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-overlay" class="search-overlay">
+  <button id="close-search" class="search-close-btn"><i class="fas fa-times"></i></button>
+  <div class="search-inner">
+    <div class="search-logo">♛ nikeuzz</div>
+    <h2 data-i18n="search">ПОИСК</h2>
+    <div class="search-input-wrap">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="search-input" data-i18n-placeholder="search_ph" placeholder="Поиск товаров..." autocomplete="off"/>
+      <button class="search-clear" id="search-clear-btn"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="search-no-results" class="search-no-results" style="display:none">
+      <i class="fas fa-search"></i><p>Ничего не найдено</p>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="main-header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-crown">♛</span>
+      <span class="logo-text">nikeuzz</span>
+    </a>
+    <nav id="main-nav">
+      <div class="nav-item has-dropdown">
+        <span data-i18n="men">МУЖЧИНАМ</span><i class="fas fa-chevron-down nav-arrow"></i>
+        <div class="nav-dropdown">
+          <a href="#" data-section="new"><i class="fas fa-tshirt"></i><span data-i18n="top">Верхняя одежда</span></a>
+          <a href="#" data-section="new"><i class="fas fa-socks"></i><span data-i18n="bottom">Низ</span></a>
+          <a href="#" data-section="new"><i class="fas fa-shoe-prints"></i><span data-i18n="shoes_nav">Обувь</span></a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <span data-i18n="women">ЖЕНЩИНАМ</span><i class="fas fa-chevron-down nav-arrow"></i>
+        <div class="nav-dropdown">
+          <a href="#" data-section="new"><i class="fas fa-tshirt"></i><span data-i18n="top">Верхняя одежда</span></a>
+          <a href="#" data-section="new"><i class="fas fa-shoe-prints"></i><span data-i18n="shoes_nav">Обувь</span></a>
+        </div>
+      </div>
+      <a class="nav-item nav-link" href="#" data-section="sale" data-i18n="sale_nav">СКИДКИ</a>
+      <a class="nav-item nav-link" href="#" data-section="new" data-i18n="new_nav">НОВИНКИ</a>
+      <a class="nav-item nav-link" href="#" data-section="best" data-i18n="best_nav">БЕСТСЕЛЛЕРЫ</a>
+      <a class="nav-item nav-link" href="#" data-section="defect" data-i18n="defect_nav">С ДЕФЕКТОМ</a>
+    </nav>
+    <div class="header-right">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button class="icon-btn" id="search-btn" title="Search"><i class="fas fa-search"></i></button>
+      <button class="icon-btn" id="account-btn" title="Telegram"><i class="fab fa-telegram"></i></button>
+      <button class="icon-btn cart-icon-btn" id="cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cart-count" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+  <!-- MOBILE NAV -->
+  <div id="mobile-nav" class="mobile-nav">
+    <div class="mob-header">
+      <div class="mob-logo">♛ nikeuzz</div>
+      <div class="mob-lang">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="mob-links">
+      <a href="#" class="mob-link" data-section="new"><span class="mob-icon"><i class="fas fa-star"></i></span><span data-i18n="new_nav">НОВИНКИ</span><i class="fas fa-chevron-right mob-arr"></i></a>
+      <a href="#" class="mob-link" data-section="best"><span class="mob-icon"><i class="fas fa-trophy"></i></span><span data-i18n="best_nav">ЛИДЕРЫ ПРОДАЖ</span><i class="fas fa-chevron-right mob-arr"></i></a>
+      <a href="#" class="mob-link" data-section="sale"><span class="mob-icon mob-icon-red"><i class="fas fa-tag"></i></span><span data-i18n="sale_nav">СКИДКИ</span><i class="fas fa-chevron-right mob-arr"></i></a>
+      <a href="#" class="mob-link" data-section="defect"><span class="mob-icon mob-icon-purple"><i class="fas fa-exclamation-circle"></i></span><span data-i18n="defect_nav">С ДЕФЕКТОМ</span><i class="fas fa-chevron-right mob-arr"></i></a>
+      <a href="#" class="mob-link" data-section="new"><span class="mob-icon"><i class="fas fa-male"></i></span><span data-i18n="men">МУЖЧИНАМ</span><i class="fas fa-chevron-right mob-arr"></i></a>
+      <a href="#" class="mob-link" data-section="new"><span class="mob-icon"><i class="fas fa-female"></i></span><span data-i18n="women">ЖЕНЩИНАМ</span><i class="fas fa-chevron-right mob-arr"></i></a>
+      <a href="https://t.me/shokirov7_7" target="_blank" class="mob-link mob-tg"><span class="mob-icon" style="background:rgba(42,171,238,.2);color:#2aabee"><i class="fab fa-telegram"></i></span><span>TELEGRAM</span><i class="fas fa-external-link-alt mob-arr"></i></a>
+    </div>
+    <div class="mob-actions">
+      <button class="mob-action-btn" id="mob-cart-btn"><i class="fas fa-shopping-bag"></i><span data-i18n="cart">КОРЗИНА</span><span class="mob-cart-count" id="mob-cart-count" style="display:none">0</span></button>
+      <button class="mob-action-btn mob-action-gold" id="mob-search-btn"><i class="fas fa-search"></i><span data-i18n="search">ПОИСК</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="background-image:url('https://images.pexels.com/photos/13288274/pexels-photo-13288274.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/1456740/pexels-photo-1456740.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/4252943/pexels-photo-4252943.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/6258910/pexels-photo-6258910.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/12725052/pexels-photo-12725052.jpeg')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles" id="particles"></div>
+  <button class="hero-arrow hero-prev" id="heroPrev"><i class="fas fa-chevron-left"></i></button>
+  <button class="hero-arrow hero-next" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+  <div class="hero-dots" id="heroDots"></div>
+  <div class="hero-content">
+    <div class="hero-crown animate-in">♛</div>
+    <h1 class="hero-title animate-in delay-1">nikeuzz</h1>
+    <p class="hero-subtitle animate-in delay-2">All Or Nothing</p>
+    <p class="hero-desc animate-in delay-3" data-i18n="hero_desc">Эксклюзивная одежда и обувь в Ташкенте</p>
+    <div class="hero-btns animate-in delay-4">
+      <a href="#section-new" class="hero-btn-main" data-i18n="hero_btn">НАЧАТЬ ПОКУПКИ</a>
+      <a href="https://t.me/shokirov7_7" target="_blank" class="hero-btn-tg"><i class="fab fa-telegram"></i></a>
+    </div>
+    <div class="hero-stats animate-in delay-4">
+      <div class="hero-stat"><span>1000+</span><small data-i18n="stat_items">Товаров</small></div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat"><span>50%</span><small data-i18n="stat_disc">Скидки</small></div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat"><span>24/7</span><small data-i18n="stat_support">Поддержка</small></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span></span><span></span><span></span></div>
+</section>
+
+<!-- QUICK CATS -->
+<div class="quick-cats">
+  <a class="quick-cat" href="#" data-section="new"><div class="qcat-icon"><i class="fas fa-shoe-prints"></i></div><span data-i18n="shoes">ОБУВЬ</span></a>
+  <a class="quick-cat" href="#" data-section="new"><div class="qcat-icon"><i class="fas fa-tshirt"></i></div><span data-i18n="top_tab">ВЕРХ</span></a>
+  <a class="quick-cat" href="#" data-section="sale"><div class="qcat-icon qcat-red"><i class="fas fa-tag"></i></div><span data-i18n="sale_nav">СКИДКИ</span></a>
+  <a class="quick-cat" href="#" data-section="best"><div class="qcat-icon qcat-gold"><i class="fas fa-trophy"></i></div><span data-i18n="best_nav">ХИТ</span></a>
+  <a class="quick-cat" href="#" data-section="defect"><div class="qcat-icon qcat-purple"><i class="fas fa-percent"></i></div><span data-i18n="defect_nav">ДЕФЕКТ</span></a>
+</div>
+
+<!-- NEW ARRIVALS -->
+<section class="section" id="section-new">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <h2 class="section-title gold-title" data-i18n="new_title">НОВИНКИ</h2>
+        <span class="section-count" id="new-count">10</span>
+      </div>
+      <div class="section-tabs">
+        <button class="tab-btn active" data-tab="shoes" data-i18n="shoes">ОБУВЬ</button>
+        <button class="tab-btn" data-tab="top" data-i18n="top_tab">ВЕРХ</button>
+        <button class="tab-btn" data-tab="bottom" data-i18n="bottom_tab">НИЗ</button>
+      </div>
+      <a href="#" class="see-all" id="see-all-new" data-i18n="see_all">СМОТРЕТЬ ВСЕ →</a>
+    </div>
+    <div class="products-grid" id="new-products-grid"></div>
+  </div>
+</section>
+
+<!-- CAT BANNER -->
+<section class="cat-banner">
+  <div class="cat-item" data-section="new">
+    <div class="cat-bg" style="background-image:url('https://avatars.mds.yandex.net/get-mpic/1866164/2a0000019515abb82577a4eda05a0e2237c9/orig')"></div>
+    <div class="cat-overlay"></div>
+    <div class="cat-content"><span class="cat-label" data-i18n="cat_men">MEN</span><small data-i18n="cat_men_sub">Мужская коллекция</small></div>
+  </div>
+  <div class="cat-item" data-section="new">
+    <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80')"></div>
+    <div class="cat-overlay"></div>
+    <div class="cat-content"><span class="cat-label" data-i18n="cat_women">WOMEN</span><small data-i18n="cat_women_sub">Женская коллекция</small></div>
+  </div>
+  <div class="cat-item" data-section="sale">
+    <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80')"></div>
+    <div class="cat-overlay"></div>
+    <div class="cat-content"><span class="cat-label" data-i18n="sale_nav">SALE</span><small data-i18n="sale_title">Скидки до 70%</small></div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="section dark-section" id="section-best">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <h2 class="section-title gold-title" data-i18n="best_title">ЛИДЕРЫ ПРОДАЖ</h2>
+        <span class="section-count" id="best-count">10</span>
+      </div>
+      <a href="#" class="see-all" id="see-all-best" data-i18n="see_all">СМОТРЕТЬ ВСЕ →</a>
+    </div>
+    <div class="products-grid" id="best-products-grid"></div>
+  </div>
+</section>
+
+<!-- SALE -->
+<section class="section" id="section-sale">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <h2 class="section-title gold-title" data-i18n="sale_title">СКИДКИ</h2>
+        <span class="section-count sale-count" id="sale-count">🔥 10</span>
+      </div>
+      <a href="#" class="see-all" id="see-all-sale" data-i18n="see_all">СМОТРЕТЬ ВСЕ →</a>
+    </div>
+    <div class="products-grid" id="sale-products-grid"></div>
+  </div>
+</section>
+
+<!-- DEFECT -->
+<section class="section dark-section" id="section-defect">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <h2 class="section-title gold-title" data-i18n="defect_title">С ДЕФЕКТОМ</h2>
+        <span class="section-count" id="defect-count">10</span>
+      </div>
+      <a href="#" class="see-all" id="see-all-defect" data-i18n="see_all">СМОТРЕТЬ ВСЕ →</a>
+    </div>
+    <div class="products-grid" id="defect-products-grid"></div>
+  </div>
+</section>
+
+<!-- TG BANNER -->
+<section class="tg-banner">
+  <div class="tg-glow"></div>
+  <div class="container">
+    <div class="tg-banner-inner">
+      <div class="tg-icon-wrap"><i class="fab fa-telegram"></i></div>
+      <div class="tg-text">
+        <h3 data-i18n="tg_title">Подписывайтесь на наш Telegram!</h3>
+        <p data-i18n="tg_sub">Новинки и скидки первыми</p>
+      </div>
+      <a href="https://t.me/shokirov7_7" target="_blank" class="btn-tg-big"><i class="fab fa-telegram"></i><span data-i18n="tg_btn">ОТКРЫТЬ TELEGRAM</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT MODAL -->
+<div id="product-overlay" class="product-overlay"></div>
+<div id="product-modal" class="product-modal">
+  <button id="close-modal" class="close-modal"><i class="fas fa-times"></i></button>
+  <div class="modal-drag-bar"></div>
+  <div class="modal-inner">
+    <div class="modal-images">
+      <div class="modal-main-img">
+        <img id="modal-img" src="" alt=""/>
+        <div class="modal-badge" id="modal-badge"></div>
+        <div class="modal-img-overlay">
+          <button class="modal-wish-btn" id="modal-wish-btn"><i class="far fa-heart"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-info">
+      <div class="modal-tags" id="modal-tags"></div>
+      <h2 id="modal-title"></h2>
+      <div class="modal-price-row">
+        <span class="modal-new-price" id="modal-new-price"></span>
+        <span class="modal-old-price" id="modal-old-price"></span>
+        <span class="modal-discount" id="modal-discount"></span>
+      </div>
+      <div class="modal-size-section">
+        <span class="modal-size-label" data-i18n="size_label">Размер:</span>
+        <div class="modal-sizes" id="modal-sizes"></div>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-actions">
+        <div class="qty-wrap">
+          <button class="qty-btn" id="qty-minus">−</button>
+          <span id="qty-val">1</span>
+          <button class="qty-btn" id="qty-plus">+</button>
+        </div>
+        <button class="btn-add-cart" id="modal-buy-btn">
+          <i class="fas fa-shopping-bag"></i>
+          <span data-i18n="add_cart">В КОРЗИНУ</span>
+        </button>
+      </div>
+      <button class="btn-order-tg" id="tg-order-btn">
+        <i class="fab fa-telegram"></i>
+        <span data-i18n="order_tg">ЗАКАЗАТЬ В TELEGRAM</span>
+      </button>
+      <div class="modal-features">
+        <div class="modal-feature"><i class="fas fa-truck"></i><span data-i18n="free_del">Бесплатная доставка</span></div>
+        <div class="modal-feature"><i class="fas fa-undo"></i><span data-i18n="ret">Возврат 7 дней</span></div>
+        <div class="modal-feature"><i class="fas fa-shield-alt"></i><span data-i18n="safe_pay">Безопасная оплата</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"><i class="fas fa-check-circle"></i><span id="toast-msg"></span></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><span class="logo-crown">♛</span><span class="logo-text">nikeuzz</span></div>
+      <p class="footer-slogan">All Or Nothing Shop</p>
+      <a href="https://t.me/shokirov7_7" target="_blank" class="footer-tg-btn"><i class="fab fa-telegram"></i> @shokirov7_7</a>
+      <br/><br/>
+      <button onclick="openAdminPanel()" style="display:inline-flex;align-items:center;gap:.5rem;margin-top:.5rem;padding:.55rem 1.2rem;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.35);color:var(--gold);font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;font-family:inherit;border-radius:4px;transition:all .2s;" onmouseover="this.style.background='rgba(201,168,76,0.2)'" onmouseout="this.style.background='rgba(201,168,76,0.1)'">
+        <i class="fas fa-shield-alt"></i> ADMIN PANEL
+      </button>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_q">ЕСТЬ ВОПРОСЫ?</h4>
+      <a href="https://t.me/shokirov7_7" target="_blank">@shokirov7_7</a>
+      <p data-i18n="work_hours">11:00 — 23:00 ежедневно</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="nav_title">НАВИГАЦИЯ</h4>
+      <a href="#section-new" data-i18n="new_nav">Новинки</a>
+      <a href="#section-best" data-i18n="best_nav">Лидеры продаж</a>
+      <a href="#section-sale" data-i18n="sale_nav">Скидки</a>
+      <a href="#section-defect" data-i18n="defect_nav">С дефектом</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="company">КОМПАНИЯ</h4>
+      <a href="https://t.me/shokirov7_7" target="_blank" data-i18n="about">О нас</a>
+      <a href="https://t.me/shokirov7_7" target="_blank" data-i18n="contacts">Контакты</a>
+      <a href="https://t.me/shokirov7_7" target="_blank" data-i18n="returns">Возврат</a>
+    </div>
+  </div>
+  <div class="footer-badges">
+    <div class="badge-item"><i class="fas fa-truck"></i><div><b data-i18n="free_del">Бесплатная доставка</b><span data-i18n="free_del_sub">от 799 000 сум</span></div></div>
+    <div class="badge-item"><i class="fab fa-telegram"></i><div><b data-i18n="support">Поддержка Telegram</b><span>@shokirov7_7</span></div></div>
+    <div class="badge-item"><i class="fas fa-box-open"></i><div><b data-i18n="ret">Возврат 7 дней</b><span data-i18n="ret_sub">В течение 7 дней</span></div></div>
+    <div class="badge-item"><i class="fas fa-lock"></i><div><b data-i18n="safe_pay">Безопасная оплата</b><span>100%</span></div></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 nikeuzz</p>
+    <a href="https://t.me/shokirov7_7" target="_blank" class="footer-tg-link">@shokirov7_7</a>
+    <!-- SECRET ADMIN BUTTON — invisible, only you know it's here -->
+    <button class="admin-secret-btn" onclick="openAdminPanel()" title="">admin</button>
+  </div>
+</footer>
+
+<!-- ============================================================
+     ADMIN PANEL (embedded, opens as full-screen overlay)
+     ============================================================ -->
+<div id="admin-overlay">
+
+  <!-- LOGIN SCREEN -->
+  <div class="adm-login" id="adm-login">
+    <div class="adm-login-box">
+      <button class="adm-login-close" onclick="closeAdminPanel()"><i class="fas fa-times"></i></button>
+      <div class="adm-login-logo">
+        <span class="adm-crown">♛</span>
+        <h2>nikeuzz</h2>
+        <p>Admin Panel</p>
+      </div>
+      <div class="adm-field">
+        <label>Логин</label>
+        <input type="text" id="adm-login-input" placeholder="Введите логин" autocomplete="username"/>
+      </div>
+      <div class="adm-field">
+        <label>Пароль</label>
+        <input type="password" id="adm-pass-input" placeholder="Введите пароль" autocomplete="current-password"/>
+      </div>
+      <button class="adm-login-btn" onclick="admDoLogin()">ВОЙТИ В ПАНЕЛЬ</button>
+      <div class="adm-login-err" id="adm-login-err">Неверный логин или пароль</div>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN -->
+  <div class="adm-main" id="adm-main">
+    <div class="adm-topbar">
+      <div class="adm-topbar-logo"><span>♛</span> nikeuzz Admin</div>
+      <button class="adm-tab-btn active" onclick="admTab('dashboard',this)"><i class="fas fa-chart-line"></i> Дашборд</button>
+      <button class="adm-tab-btn" onclick="admTab('visitors',this)"><i class="fas fa-users"></i> Посетители</button>
+      <button class="adm-tab-btn" onclick="admTab('orders',this)"><i class="fas fa-shopping-bag"></i> Заказы</button>
+      <button class="adm-tab-btn" onclick="admTab('devices',this)"><i class="fas fa-mobile-alt"></i> Устройства</button>
+      <div class="adm-topbar-right">
+        <div class="adm-live">LIVE</div>
+        <button class="adm-refresh" onclick="admLoadStats()"><i class="fas fa-sync-alt"></i> Обновить</button>
+        <button class="adm-logout" onclick="admLogout()"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+      </div>
+    </div>
+    <div class="adm-body" id="adm-body">
+      <div style="text-align:center;padding:3rem;color:#555;font-size:.8rem;letter-spacing:.1em">Загрузка данных...</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     PRODUCTS DATA
+     ============================================================ -->
+<script>
+const TG_LINK = 'https://t.me/shokirov7_7';
+
+const PRODUCTS = [
+  {id:1,section:"new_shoes",name:"Nike Air Force 1 «White Panda»",img:"https://i.pinimg.com/1200x/60/c2/37/60c2376f41e9c6fc1899647a5caa5b95.jpg",price:650000,oldPrice:null,sizes:['38','39','40','41','42','43','44'],badge:"new",desc:"Классические белые Air Force 1. Кожаный верх, амортизация Air."},
+  {id:2,section:"new_shoes",name:"Nike Dunk Low «Panda»",img:"https://i.pinimg.com/1200x/cc/92/87/cc928767c7301066cbec79f81df87957.jpg",price:720000,oldPrice:null,sizes:['39','40','41','42','43','44','45'],badge:"new",desc:"Nike Dunk Low Retro в черно-белой расцветке Panda."},
+  {id:3,section:"new_shoes",name:"Jordan 1 Retro High «Chicago»",img:"https://i.pinimg.com/736x/69/a7/e9/69a7e9bfdeae99732721234cb5af58a2.jpg",price:899000,oldPrice:null,sizes:['40','41','42','43','44','45'],badge:"new",desc:"Легендарные Jordan 1 в расцветке Chicago. Высокий крой, кожа."},
+  {id:4,section:"new_shoes",name:"Adidas Yeezy 350 V2 «Zebra»",img:"https://i.pinimg.com/1200x/d5/8b/9d/d58b9d1f1088612063ba5ed995536dc4.jpg",price:850000,oldPrice:null,sizes:['39','40','41','42','43'],badge:"new",desc:"Yeezy Boost 350 V2 White/Core Black/Red."},
+  {id:5,section:"new_shoes",name:"Nike Air Max 90 «Infrared»",img:"https://sneaker-freaker.b-cdn.net/9efc100da711f4d2c6df31656490886573abd1d8-1960x1320.jpg?auto=format&fit=max&q=75&v=2026-01-11T22%3A45%3A40Z&w=1920",price:580000,oldPrice:null,sizes:['40','41','42','43','44'],badge:"new",desc:"Air Max 90 OG в культовой расцветке Infrared."},
+  {id:6,section:"new_shoes",name:"New Balance 550 «White Green»",img:"https://images.prom.ua/4838282225_w640_h320_muzhskie--zhenskie.jpg",price:620000,oldPrice:null,sizes:['39','40','41','42','43','44'],badge:"new",desc:"New Balance 550 в бело-зеленом. Ретро-дизайн, кожаный верх."},
+  {id:7,section:"new_shoes",name:"Adidas Samba OG «White Black»",img:"https://yesoriginal.com.ua/media/cache/catalog/products/f4/2b/71/100420-3216156-1600x1684_-jpg-84.webp",price:480000,oldPrice:null,sizes:['38','39','40','41','42','43'],badge:"new",desc:"Adidas Samba — классика с 70-х. Кожаный верх, резиновая подошва."},
+  {id:8,section:"new_shoes",name:"Jordan 4 Retro «Military Black»",img:"https://street-sneakers.ru/upload/iblock/40e/91mg2zoyfnekz3qpr2mf2ixtp5zjpvda.jpg",price:950000,oldPrice:null,sizes:['40','41','42','43','44'],badge:"new",desc:"Jordan 4 Retro в расцветке Military Black."},
+  {id:9,section:"new_shoes",name:"ASICS Gel-Kayano 14 «Cream»",img:"https://img.meepshop.com/PaLtpRi0xFpaRXL3cxuwsZN9p3YQNUOAx1sC8SA1qxg/w:1920/q:80/Z3M6Ly9pbWcubWVlcGNsb3VkLmNvbS9tZWVwc2hvcC9mNGIxMjQxYS05NGFjLTRhNTYtYWNmZS1hMTdkMjkwNDUxODQvZmlsZXMvNGE0NDA1MjAtMjNjNS00ZGNlLWE0MjktMGM4YWJiODEzYWNjLmpwZw",price:540000,oldPrice:null,sizes:['39','40','41','42','43'],badge:"new",desc:"ASICS Gel-Kayano 14 в кремовом цвете. Y2K эстетика."},
+  {id:10,section:"new_shoes",name:"Nike SB Dunk Low «Travis Scott»",img:"https://i.pinimg.com/1200x/e0/2e/b7/e02eb77385599317830cbb139c06d0cd.jpg",price:999000,oldPrice:null,sizes:['40','41','42','43'],badge:"new",desc:"Коллаборация Travis Scott x Nike SB."},
+  {id:11,section:"new_top",name:"Nike Tech Fleece Hoodie «Black»",img:"https://i.pinimg.com/736x/22/45/03/224503c8fdfa8757bcd96846c1084240.jpg",price:450000,oldPrice:null,sizes:['S','M','L','XL','2XL'],badge:"new",desc:"Nike Tech Fleece — легкая и теплая. Двойная ткань, молния YKK."},
+  {id:12,section:"new_top",name:"Fear of God Essentials «Dark Oatmeal»",img:"https://foreversourcing.co.uk/cdn/shop/files/Untitleddesign_45_3b0bd0d0-57ab-4c0d-bb5d-bcabf7bd6b41.png?v=1713442002&width=2048",price:380000,oldPrice:null,sizes:['XS','S','M','L','XL'],badge:"new",desc:"FOG Essentials в цвете Dark Oatmeal. Оверсайз фит."},
+  {id:13,section:"new_top",name:"Supreme Box Logo Hoodie «Red»",img:"https://limitedresell.com/14484-full_default/supreme-box-logo-hoodie-fw23-red.jpg",price:590000,oldPrice:null,sizes:['S','M','L','XL'],badge:"new",desc:"Supreme Box Logo Hooded Sweatshirt. Классический красный."},
+  {id:14,section:"new_top",name:"Jordan Jumpman Fleece «White»",img:"https://cdn.shopify.com/s/files/1/0603/3031/1875/products/main-square_15d645fe-d8a7-4bb8-8a24-a3f5490066e4_1080x.jpg?=75&v=1694785724",price:320000,oldPrice:null,sizes:['S','M','L','XL','2XL'],badge:"new",desc:"Jordan Jumpman Fleece Hoodie. Флисовая ткань."},
+  {id:15,section:"new_top",name:"Off-White Caravaggio «Black»",img:"https://www.flannels.com/images/imgzoom/53/53325099_xxl_a1.jpg",price:680000,oldPrice:null,sizes:['XS','S','M','L'],badge:"new",desc:"Off-White Caravaggio Hoodie. Архивный принт, стрелки Вирджила."},
+  {id:16,section:"new_top",name:"Stone Island Compass «Navy»",img:"https://i.pinimg.com/736x/f6/e7/f0/f6e7f0a858a2e62e08a086d5ea004bd0.jpg",price:750000,oldPrice:null,sizes:['S','M','L','XL'],badge:"new",desc:"Stone Island Sweatshirt с нашивкой компасом."},
+  {id:17,section:"new_top",name:"Nike NSW Club Fleece «Black»",img:"https://static.street-beat.ru/upload/resize_cache/iblock/863/666_666_1/tnrdz3t90tixni15hfa4jzxgdi44asoe.jpg",price:280000,oldPrice:null,sizes:['S','M','L','XL','2XL'],badge:"new",desc:"Nike Club Fleece Hoodie. Базовая модель для повседневной носки."},
+  {id:18,section:"new_top",name:"Balenciaga BB Corp «Washed Blue»",img:"https://media.bergdorfgoodman.com/f_auto,q_auto/01/bg_4490229_100380_m",price:850000,oldPrice:null,sizes:['XS','S','M','L'],badge:"new",desc:"Balenciaga BB Corp Hoodie в вареном синем."},
+  {id:19,section:"new_top",name:"Represent Owners Club «Black»",img:"https://courtorder.co.za/cdn/shop/files/represent-represent-owner-s-club-hoodie-black-streetwear-39805458940053_800x.jpg?v=1708114991",price:520000,oldPrice:null,sizes:['S','M','L','XL'],badge:"new",desc:"Represent Owners Club Hoodie. Тяжелая ткань."},
+  {id:20,section:"new_top",name:"Drake NOCTA Hoodie «Black/Yellow»",img:"https://allornothing.uz/wp-content/uploads/2025/07/noctatechblack.jpeg",price:490000,oldPrice:null,sizes:['S','M','L','XL','2XL'],badge:"new",desc:"NOCTA x Nike Hoodie в черно-желтом. Коллаборация с Drake."},
+  {id:21,section:"new_bottom",name:"Nike Tech Fleece Pants «Black»",img:"https://i.pinimg.com/736x/31/a8/32/31a832879158df91220086dcb6d0109f.jpg",price:380000,oldPrice:null,sizes:['XS','S','M','L','XL','2XL'],badge:"new",desc:"Nike Tech Fleece Jogger. Конусный крой, карманы на молнии."},
+  {id:22,section:"new_bottom",name:"Fear of God Essentials Pants «Tan»",img:"https://www.insidehook.com/wp-content/uploads/2021/10/FOG.jpg?w=1500&resize=1500%2C1000",price:350000,oldPrice:null,sizes:['XS','S','M','L','XL'],badge:"new",desc:"FOG Essentials Sweatpants в цвете Tan."},
+  {id:23,section:"new_bottom",name:"Supreme Classic Sweatpant «Navy»",img:"https://i.ebayimg.com/images/g/4DYAAeSwAi5o8sie/s-l1200.jpg",price:420000,oldPrice:null,sizes:['S','M','L','XL'],badge:"new",desc:"Supreme Classic Sweatpant. Флисовая ткань, вышитый Box Logo."},
+  {id:24,section:"new_bottom",name:"Nike NSW Club Fleece Pants «Grey»",img:"https://atletika64.ru/assets/images/products/24798/bv2671-063-1.jpg",price:240000,oldPrice:null,sizes:['S','M','L','XL','2XL'],badge:"new",desc:"Nike Club Fleece Pants в сером. Базовая модель."},
+  {id:25,section:"new_bottom",name:"Jordan Jumpman Fleece Pants «Black»",img:"https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/582f3ce5-3532-45e3-8751-2051acc948ba/M+J+BRK+FLC+PANT.png",price:290000,oldPrice:null,sizes:['S','M','L','XL','2XL'],badge:"new",desc:"Jordan Jumpman Fleece Pants. Вышитый логотип."},
+  {id:31,section:"bestseller",name:"Nike Air Force 1 «Black»",img:"https://i5.walmartimages.com/seo/Nike-Air-Force-1-07-Men-s-Basketball-Shoes-Size-11-5_04fd782a-466a-4e7d-8028-abfd27a21db5_1.d84956ef0fd4d07e9d25b1b34b264567.jpeg",price:650000,oldPrice:null,sizes:['38','39','40','41','42','43','44'],badge:"",desc:"Черные Air Force 1. Кожаный верх, амортизация Air. Хит сезона."},
+  {id:32,section:"bestseller",name:"Nike Tech Fleece Jogger «Dark Grey»",img:"https://jdsports.ca/cdn/shop/files/HV0959-063_nike_tech_fleece_jogger_dark_grey_heather__black_G.jpg?v=1726570395&width=1200",price:420000,oldPrice:null,sizes:['S','M','L','XL','2XL'],badge:"",desc:"Бестселлер Nike Tech Fleece. Легкая двойная ткань."},
+  {id:33,section:"bestseller",name:"Jordan 1 Retro High «Shadow»",img:"https://www.thedarksideinitiative.com/cdn/shop/articles/Nike-Jordan1-RShadow-IG-3.jpg?v=1620883437",price:870000,oldPrice:null,sizes:['40','41','42','43','44','45'],badge:"",desc:"Jordan 1 Shadow — один из самых популярных колоров."},
+  {id:34,section:"bestseller",name:"Adidas Yeezy 350 «Cream White»",img:"https://i.pinimg.com/736x/c9/cf/d5/c9cfd54a4b4aa6e24c567a57eafad007.jpg",price:780000,oldPrice:null,sizes:['39','40','41','42','43'],badge:"",desc:"Yeezy 350 Cream — самая продаваемая расцветка."},
+  {id:35,section:"bestseller",name:"Nike Dunk Low «Grey Fog»",img:"https://i.ebayimg.com/images/g/ZzAAAOSwk8hlp5Lv/s-l1200.jpg",price:690000,oldPrice:null,sizes:['38','39','40','41','42','43','44'],badge:"",desc:"Nike Dunk Low Grey Fog — нейтральный серый для любого образа."},
+  {id:36,section:"bestseller",name:"Supreme Box Logo Hoodie «Black»",img:"https://sergeev-store.ru/image/cache/catalog/products/26.03_01/photo_2024-03-26_17-53-51-1000x1000.jpg",price:590000,oldPrice:null,sizes:['S','M','L','XL'],badge:"",desc:"Supreme Box Logo — вечная классика."},
+  {id:37,section:"bestseller",name:"Fear of God Essentials Hoodie «Black»",img:"https://i.ebayimg.com/images/g/3p8AAOSwcEJjiTgj/s-l400.png",price:380000,oldPrice:null,sizes:['XS','S','M','L','XL'],badge:"",desc:"FOG Essentials — масс-маркет от Джерри Лоренцо."},
+  {id:38,section:"bestseller",name:"New Balance 550 «White Navy»",img:"https://mckickz.co.uk/cdn/shop/files/new-balance-550-white-navy-2022-bb550wa1-McKickz-8-1_1200x.png?v=1685714092",price:580000,oldPrice:null,sizes:['39','40','41','42','43','44'],badge:"",desc:"NB 550 White/Navy — один из хитов продаж 2024."},
+  {id:39,section:"bestseller",name:"Nike Air Max 95 «Neon»",img:"https://www.yankodesign.com/images/design_news/2025/12/lego-and-nike-revive-the-air-max-95-neon-for-a-spring-release-next-year/LEGO-x-Nike-Air-Max-95-Neon-Shoe-2.jpg",price:720000,oldPrice:null,sizes:['40','41','42','43','44'],badge:"",desc:"Air Max 95 Neon — культовый силуэт с неоновой желтой вставкой."},
+  {id:40,section:"bestseller",name:"Adidas Samba OG «Green Gum»",img:"https://cms-cdn.thesolesupplier.co.uk/2024/12/adidas-samba-og-collegiate-green-white-gum-ji3215-on-foot-side.jpg",price:490000,oldPrice:null,sizes:['38','39','40','41','42','43'],badge:"",desc:"Samba OG в зеленом с резиновой подошвой Gum."},
+  {id:51,section:"sale",name:"Nike Air Force 1 «Wheat»",img:"https://static.nike.com/a/images/w_1280,q_auto,f_auto/4ae9beca-3589-4f09-a90a-4f8acf8d3633/air-force-1-low-wheat-mocha-release-date.jpg",price:350000,oldPrice:600000,sizes:['39','40','41','42','43'],badge:"sale",desc:"Air Force 1 в пшеничном цвете. Классика со скидкой."},
+  {id:52,section:"sale",name:"Nike Dunk High «Varsity Red»",img:"https://i.ebayimg.com/images/g/YoEAAeSwF0RpPbwU/s-l1200.webp",price:420000,oldPrice:700000,sizes:['40','41','42','43','44'],badge:"sale",desc:"Dunk High в ярко-красном. Высокий крой, кожаный верх."},
+  {id:53,section:"sale",name:"Nike Tech Fleece Hoodie «Navy»",img:"https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/B81835s6.jpg?im=Resize,width=750",price:290000,oldPrice:450000,sizes:['S','M','L','XL','2XL'],badge:"sale",desc:"Tech Fleece в темно-синем. Акция последних размеров."},
+  {id:54,section:"sale",name:"Adidas Forum Low «Aqua»",img:"https://cdn.lesitedelasneaker.com/wp-content/images/2022/01/preview-adidas-forum-low-aqua-blue-gz6479-pic01-1100x802.jpeg",price:250000,oldPrice:420000,sizes:['38','39','40','41','42'],badge:"sale",desc:"Forum Low в аквамариновом. Баскетбольный силуэт из 80-х."},
+  {id:55,section:"sale",name:"Jordan Jumpman Fleece Pants «Red»",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2JjzADRM47GuJ9EMra4I7hHCOJ5783QJlTA&s",price:180000,oldPrice:290000,sizes:['S','M','L','XL'],badge:"sale",desc:"Jordan Fleece Pants в красном. Скидка до конца месяца."},
+  {id:56,section:"sale",name:"New Balance 990v3 «Grey»",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy_LGEIti-duAH3GK2WItm7ZBiZOuC064MDQ&s",price:450000,oldPrice:750000,sizes:['39','40','41','42','43','44'],badge:"sale",desc:"NB 990v3 в сером — Made in USA."},
+  {id:57,section:"sale",name:"Nike NSW Club Hoodie «Red»",img:"https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto/2d32cef5-d86f-4203-8960-83abe4c91739/M+NK+CLUB+BB+FZ+HOODIE.png",price:150000,oldPrice:280000,sizes:['S','M','L','XL','2XL'],badge:"sale",desc:"Nike Club Fleece в красном. Базовая модель по акционной цене."},
+  {id:58,section:"sale",name:"ASICS Gel-1130 «Cream»",img:"https://static.ftshp.digital/img/p/1/2/5/6/4/2/8/1256428-full_product.jpg",price:320000,oldPrice:540000,sizes:['39','40','41','42','43'],badge:"sale",desc:"Gel-1130 в кремовом. Ретро-бегун с гелевой вставкой."},
+  {id:59,section:"sale",name:"Nike Air Max 90 «Grey»",img:"https://www.nike.qa/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dw9720d267/nk/1ce/4/a/8/b/8/1ce4a8b8_3478_4c9c_9b42_2e6ad8b6a5e4.jpg",price:380000,oldPrice:580000,sizes:['40','41','42','43','44'],badge:"sale",desc:"Air Max 90 в сером — видимая воздушная подушка. Скидка 35%."},
+  {id:60,section:"sale",name:"Supreme Sweatpant «Army»",img:"https://image-cdn.hypb.st/https%3A%2F%2Fhypebeast.com%2Fwp-content%2Fblogs.dir%2F6%2Ffiles%2F2022%2F05%2Fnike-supreme-spring-collaboration-outerwear-hoodies-jackets-sweatpants-release-date-13.jpg?q=75&w=800&cbr=1&fit=max",price:210000,oldPrice:380000,sizes:['S','M','L','XL'],badge:"sale",desc:"Supreme Classic Sweatpant в армейском зеленом."},
+  {id:71,section:"defect",name:"Nike Air Force 1 «Grey» [дефект подошвы]",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjEOF-jrveTWomtv3bZ2Cb4KwyXqv_7NHVww&s",price:180000,oldPrice:650000,sizes:['39','40','41','42','43','44'],badge:"defect",desc:"⚠ Мелкий дефект: небольшое расклеивание подошвы у носка."},
+  {id:72,section:"defect",name:"Jordan 1 High «Royal» [дефект язычка]",img:"https://cdn.accentuate.io/555590811751/1618788301778/nike-air-jordan-1-og-high-hyper-royal-67.jpg?v=0",price:200000,oldPrice:850000,sizes:['39','40','41','42','43','44'],badge:"defect",desc:"⚠ Дефект: небольшое пятно на внутреннем язычке."},
+  {id:73,section:"defect",name:"Nike Tech Fleece Hoodie [дефект стежка]",img:"https://images.prom.ua/6788173682_w640_h640_kofta-nike-tech.jpg",price:110000,oldPrice:450000,sizes:['S','M','L','XL','2XL'],badge:"defect",desc:"⚠ Дефект: небольшое расхождение стежка на боковом шве."},
+  {id:74,section:"defect",name:"Adidas Yeezy 350 [дефект шнурков]",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTQj_tmyWfp_KChSzOpeLw9MyT2PFaldPw_A&s",price:180000,oldPrice:850000,sizes:['39','40','41','42','43','44'],badge:"defect",desc:"⚠ Дефект: один шнурок слегка оборван у кончика."},
+  {id:75,section:"defect",name:"Supreme Hoodie «Black» [дефект принта]",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSiflOSAuEu1VYv4h41rMwgGTaooZ1LhkuQA&s",price:100000,oldPrice:590000,sizes:['S','M','L','XL','2XL'],badge:"defect",desc:"⚠ Дефект: небольшое смещение бокового шва."},
+  {id:76,section:"defect",name:"Nike Dunk Low [дефект клейма]",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr7aJ9BizzlHbaJwq-evxbuWHsHy1cTj9Z0g&s",price:180000,oldPrice:720000,sizes:['39','40','41','42','43','44'],badge:"defect",desc:"⚠ Дефект: слабое клеймо на пятке."},
+  {id:77,section:"defect",name:"Jordan Pants [дефект кармана]",img:"https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e04ae817-6823-4f07-90d5-17bbb7ca0c48/M+J+DF+SPRT+WOVEN+PANT.png",price:110000,oldPrice:290000,sizes:['S','M','L','XL','2XL'],badge:"defect",desc:"⚠ Дефект: молния бокового кармана слегка заедает."},
+  {id:78,section:"defect",name:"New Balance 550 [дефект стельки]",img:"https://outmaxshop.ru/images/_NEWS2024_/novosti_rubruka/19.10/New_Balance_550_1920.jpg",price:150000,oldPrice:620000,sizes:['39','40','41','42','43','44'],badge:"defect",desc:"⚠ Дефект: стелька немного сместилась при хранении."},
+  {id:79,section:"defect",name:"FOG Essentials [дефект шва]",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgawUqPSJbauaNNyhLDdqFPrTwaUxoavIQg&s",price:100000,oldPrice:380000,sizes:['S','M','L','XL','2XL'],badge:"defect",desc:"⚠ Дефект: небольшой разрыв внутреннего шва."},
+  {id:80,section:"defect",name:"Adidas Samba [дефект шнурков]",img:"https://kurgan.kedred.ru/wp-content/uploads/2023/05/krossovki-adidas-samba-og-1.jpg",price:119000,oldPrice:480000,sizes:['39','40','41','42','43','44'],badge:"defect",desc:"⚠ Дефект: один шнурок заменен не оригинальным."}
+];
+</script>
+
+<!-- ============================================================
+     MAIN SITE SCRIPT
+     ============================================================ -->
+<script>
+/* LANG */
+const LANG={
+  ru:{cart:'КОРЗИНА',cart_empty:'В корзине нет товаров.',cart_empty_sub:'Добавьте что-нибудь!',total:'ИТОГО',checkout:'ОФОРМИТЬ ЗАКАЗ',clear_cart:'Очистить корзину',search:'ПОИСК',search_ph:'Поиск товаров...',men:'МУЖЧИНАМ',women:'ЖЕНЩИНАМ',top:'Верхняя одежда',bottom:'Низ',shoes:'ОБУВЬ',shoes_nav:'Обувь',sale_nav:'СКИДКИ',new_nav:'НОВИНКИ',defect_nav:'С ДЕФЕКТОМ',best_nav:'ЛИДЕРЫ ПРОДАЖ',new_title:'НОВИНКИ',best_title:'ЛИДЕРЫ ПРОДАЖ',sale_title:'СКИДКИ',defect_title:'С ДЕФЕКТОМ',top_tab:'ВЕРХ',bottom_tab:'НИЗ',see_all:'СМОТРЕТЬ ВСЕ →',cat_men:'MEN',cat_men_sub:'Мужская коллекция',cat_women:'WOMEN',cat_women_sub:'Женская коллекция',hero_desc:'Эксклюзивная одежда и обувь в Ташкенте',hero_btn:'НАЧАТЬ ПОКУПКИ',stat_items:'Товаров',stat_disc:'Скидки',stat_support:'Поддержка',tg_title:'Подписывайтесь на наш Telegram!',tg_sub:'Новинки и скидки первыми',tg_btn:'ОТКРЫТЬ TELEGRAM',size_label:'Размер:',add_cart:'В КОРЗИНУ',order_tg:'ЗАКАЗАТЬ В TELEGRAM',footer_q:'ЕСТЬ ВОПРОСЫ?',work_hours:'11:00 — 23:00 ежедневно',nav_title:'НАВИГАЦИЯ',company:'КОМПАНИЯ',about:'О нас',contacts:'Контакты',returns:'Возврат',free_del:'Бесплатная доставка',free_del_sub:'от 799 000 сум',support:'Поддержка Telegram',ret:'Возврат 7 дней',ret_sub:'В течение 7 дней',safe_pay:'Безопасная оплата',b_new:'NEW',b_sale:' СКИДКА',b_defect:'ДЕФЕКТ',details:'СМОТРЕТЬ',add_ok:'Добавлено в корзину!',pick_size:'Выберите размер!',show_all:'Показаны все товары',cart_order_msg:'Привет! Хочу заказать:'},
+  uz:{cart:'SAVAT',cart_empty:"Savatda mahsulot yo'q.",cart_empty_sub:"Qo'shing!",total:'JAMI',checkout:'BUYURTMA BERISH',clear_cart:'Savatni tozalash',search:'QIDIRISH',search_ph:'Mahsulot qidirish...',men:'ERKAKLAR',women:'AYOLLAR',top:'Ustki kiyim',bottom:'Pastki kiyim',shoes:'POYABZAL',shoes_nav:'Poyabzal',sale_nav:'CHEGIRMALAR',new_nav:'YANGILIKLAR',defect_nav:'NUQSONLI',best_nav:'BESTSELLER',new_title:'YANGILIKLAR',best_title:'BESTSELLER',sale_title:'CHEGIRMALAR',defect_title:'NUQSONLI',top_tab:'USTKI',bottom_tab:'PASTKI',see_all:"BARCHASINI KO'RISH →",cat_men:'ERKAKLAR',cat_men_sub:'Erkaklar kolleksiyasi',cat_women:'AYOLLAR',cat_women_sub:'Ayollar kolleksiyasi',hero_desc:'Toshkentda eksklyuziv kiyim va poyabzal',hero_btn:'XARID BOSHLASH',stat_items:'Mahsulot',stat_disc:'Chegirma',stat_support:"Qo'llab",tg_title:"Telegram kanalimizga obuna bo'ling!",tg_sub:'Yangiliklar va chegirmalar birinchi',tg_btn:'TELEGRAM OCHISH',size_label:"O'lcham:",add_cart:'SAVATGA',order_tg:'TELEGRAMDA BUYURTMA',footer_q:'SAVOLLAR BORMI?',work_hours:'11:00 — 23:00 har kuni',nav_title:'NAVIGATSIYA',company:'KOMPANIYA',about:'Biz haqimizda',contacts:'Kontaktlar',returns:'Qaytarish',free_del:'Bepul yetkazib berish',free_del_sub:"799 000 so'mdan",support:'Telegram yordam',ret:'7 kun qaytarish',ret_sub:'7 kun ichida qaytaring',safe_pay:"Xavfsiz to'lov",b_new:'YANGI',b_sale:' CHEGIRMA',b_defect:'NUQSONLI',details:"KO'RISH",add_ok:"Savatga qo'shildi!",pick_size:"O'lcham tanlang!",show_all:'Barcha mahsulotlar',cart_order_msg:'Salom! Buyurtma bermoqchiman:'},
+  en:{cart:'CART',cart_empty:'Your cart is empty.',cart_empty_sub:'Add something!',total:'TOTAL',checkout:'CHECKOUT',clear_cart:'Clear cart',search:'SEARCH',search_ph:'Search products...',men:'MEN',women:'WOMEN',top:'Tops',bottom:'Bottoms',shoes:'SHOES',shoes_nav:'Shoes',sale_nav:'SALE',new_nav:'NEW IN',defect_nav:'DEFECT',best_nav:'BESTSELLERS',new_title:'NEW ARRIVALS',best_title:'BESTSELLERS',sale_title:'SALE',defect_title:'DEFECT ITEMS',top_tab:'TOPS',bottom_tab:'BOTTOMS',see_all:'VIEW ALL →',cat_men:'MEN',cat_men_sub:"Men's collection",cat_women:'WOMEN',cat_women_sub:"Women's collection",hero_desc:'Exclusive clothing & shoes in Tashkent',hero_btn:'SHOP NOW',stat_items:'Items',stat_disc:'Discount',stat_support:'Support',tg_title:'Follow our Telegram channel!',tg_sub:'New arrivals and deals first',tg_btn:'OPEN TELEGRAM',size_label:'Size:',add_cart:'ADD TO CART',order_tg:'ORDER VIA TELEGRAM',footer_q:'QUESTIONS?',work_hours:'11:00 — 23:00 daily',nav_title:'NAVIGATION',company:'COMPANY',about:'About us',contacts:'Contacts',returns:'Returns',free_del:'Free delivery',free_del_sub:'from 799 000 sum',support:'Telegram support',ret:'7-day returns',ret_sub:'Return within 7 days',safe_pay:'Secure payment',b_new:'NEW',b_sale:'% OFF',b_defect:'DEFECT',details:'VIEW',add_ok:'Added to cart!',pick_size:'Please select a size!',show_all:'Showing all items',cart_order_msg:'Hi! I want to order:'}
+};
+let currentLang=localStorage.getItem('nikeuzz_lang')||'ru';
+function t(k){return(LANG[currentLang]||LANG.ru)[k]||LANG.ru[k]||k}
+function applyLang(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(el.tagName==='INPUT')el.value=v;else el.textContent=v});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
+  document.querySelectorAll('.lang-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.lang===currentLang));
+  localStorage.setItem('nikeuzz_lang',currentLang);
+}
+document.querySelectorAll('.lang-btn').forEach(btn=>btn.addEventListener('click',()=>{currentLang=btn.dataset.lang;applyLang()}));
+
+function fmt(n){return n.toLocaleString('ru-RU')+' сум'}
+
+/* PRODUCTS */
+function prepProducts(arr){return arr.map(p=>({...p,disc:p.oldPrice?Math.round((1-p.price/p.oldPrice)*100):0}))}
+const ALL_PRODS=prepProducts(PRODUCTS);
+const newShoes=ALL_PRODS.filter(p=>p.section==='new_shoes');
+const newTop=ALL_PRODS.filter(p=>p.section==='new_top');
+const newBottom=ALL_PRODS.filter(p=>p.section==='new_bottom');
+const bestSel=ALL_PRODS.filter(p=>p.section==='bestseller');
+const saleProd=ALL_PRODS.filter(p=>p.section==='sale');
+const defectProd=ALL_PRODS.filter(p=>p.section==='defect');
+
+/* STATE */
+let cart=JSON.parse(localStorage.getItem('nikeuzz_cart')||'[]');
+let wishlist=JSON.parse(localStorage.getItem('nikeuzz_wish')||'[]');
+let qty=1,selectedSize='',currentProduct=null,activeTab='shoes';
+const showAll={new:false,best:false,sale:false,defect:false};
+const PAGE=10;
+
+/* WISHLIST */
+function isWished(id){return wishlist.includes(id)}
+function toggleWish(id){
+  if(isWished(id)){wishlist=wishlist.filter(x=>x!==id);showToast('🤍 Удалено из избранного')}
+  else{wishlist.push(id);showToast('❤️ Добавлено в избранное!')}
+  localStorage.setItem('nikeuzz_wish',JSON.stringify(wishlist));
+  document.querySelectorAll(`.wish-btn[data-id="${id}"]`).forEach(btn=>{
+    btn.classList.toggle('wished',isWished(id));
+    btn.innerHTML=isWished(id)?'<i class="fas fa-heart"></i>':'<i class="far fa-heart"></i>';
+  });
+  const mw=$('modal-wish-btn');
+  if(mw&&currentProduct&&currentProduct.id===id){
+    mw.classList.toggle('wished',isWished(id));
+    mw.innerHTML=isWished(id)?'<i class="fas fa-heart"></i>':'<i class="far fa-heart"></i>';
+  }
+}
+
+const $=id=>document.getElementById(id);
+const loader=$('loader'),header=$('main-header');
+const cartSidebar=$('cart-sidebar'),cartOverlay=$('cart-overlay');
+const cartItemsEl=$('cart-items'),cartCountEl=$('cart-count'),cartFooter=$('cart-footer'),cartTotalEl=$('cart-total-price');
+const searchOverlay=$('search-overlay'),searchInput=$('search-input'),searchResults=$('search-results');
+const productOverlay=$('product-overlay'),productModal=$('product-modal');
+const toast=$('toast'),toastMsg=$('toast-msg');
+const mobileNav=$('mobile-nav');
+const mobCartCount=$('mob-cart-count');
+
+/* HERO SLIDESHOW */
+const slides=document.querySelectorAll('.hero-slide');
+const dotsContainer=$('heroDots');
+let heroIdx=0,heroTimer=null;
+function initSlides(){
+  slides.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='hero-dot'+(i===0?' active':'');
+    d.addEventListener('click',()=>{stopTimer();goSlide(i);startTimer()});
+    dotsContainer.appendChild(d);
+  });
+  startTimer();
+}
+function goSlide(idx){
+  slides[heroIdx].classList.remove('active');
+  slides[heroIdx].classList.add('prev');
+  setTimeout(()=>slides[heroIdx].classList.remove('prev'),1200);
+  heroIdx=(idx+slides.length)%slides.length;
+  slides[heroIdx].classList.add('active');
+  document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===heroIdx));
+}
+function startTimer(){heroTimer=setInterval(()=>goSlide(heroIdx+1),5000)}
+function stopTimer(){clearInterval(heroTimer)}
+$('heroNext').addEventListener('click',()=>{stopTimer();goSlide(heroIdx+1);startTimer()});
+$('heroPrev').addEventListener('click',()=>{stopTimer();goSlide(heroIdx-1);startTimer()});
+
+/* LOADER */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    loader.classList.add('hidden');
+    document.querySelectorAll('.animate-in').forEach(el=>setTimeout(()=>el.classList.add('visible'),100));
+    createParticles();initSlides();applyLang();
+  },1900);
+});
+function createParticles(){
+  const c=$('particles');if(!c)return;
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');p.className='particle';
+    p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s;width:${1+Math.random()*2.5}px;height:${1+Math.random()*2.5}px`;
+    c.appendChild(p);
+  }
+}
+
+/* SCROLL HEADER */
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>60));
+
+/* MOBILE NAV LINKS */
+document.querySelectorAll('.mob-link').forEach(link=>link.addEventListener('click',e=>{
+  if(!link.href||link.href.includes('#')||!link.href.includes('t.me'))e.preventDefault();
+  mobileNav.classList.remove('open');
+  const sec=link.dataset.section;
+  if(sec)$('section-'+sec)?.scrollIntoView({behavior:'smooth'});
+}));
+
+/* QUICK CATS */
+document.querySelectorAll('.quick-cat').forEach(cat=>cat.addEventListener('click',e=>{
+  e.preventDefault();
+  const sec=cat.dataset.section||'new';
+  $('section-'+sec)?.scrollIntoView({behavior:'smooth'});
+}));
+
+/* NAV DROPDOWN LINKS */
+document.querySelectorAll('.nav-dropdown a').forEach(link=>link.addEventListener('click',e=>{
+  e.preventDefault();
+  const sec=link.dataset.section||'new';
+  $('section-'+sec)?.scrollIntoView({behavior:'smooth'});
+}));
+
+/* NAV LINKS */
+document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',e=>{
+  e.preventDefault();
+  const sec=link.dataset.section||'new';
+  $('section-'+sec)?.scrollIntoView({behavior:'smooth'});
+}));
+
+/* MOB CART & SEARCH */
+$('mob-cart-btn')?.addEventListener('click',()=>{mobileNav.classList.remove('open');openCart()});
+$('mob-search-btn')?.addEventListener('click',()=>{mobileNav.classList.remove('open');openSearch()});
+
+/* SEARCH */
+$('search-btn').addEventListener('click',openSearch);
+$('close-search').addEventListener('click',closeSearch);
+$('search-clear-btn').addEventListener('click',()=>{searchInput.value='';searchResults.innerHTML='';const n=$('search-no-results');if(n)n.style.display='none';searchInput.focus()});
+searchOverlay.addEventListener('click',e=>{if(e.target===searchOverlay)closeSearch()});
+function openSearch(){searchOverlay.classList.add('active');setTimeout(()=>searchInput.focus(),300)}
+function closeSearch(){searchOverlay.classList.remove('active')}
+searchInput.addEventListener('input',()=>{
+  const q=searchInput.value.toLowerCase().trim();
+  const noRes=$('search-no-results');
+  if(q.length<1){searchResults.innerHTML='';if(noRes)noRes.style.display='none';return}
+  const found=ALL_PRODS.filter(p=>{
+    const name=p.name.toLowerCase();const desc=(p.desc||'').toLowerCase();
+    return q.split(' ').filter(Boolean).every(w=>name.includes(w)||desc.includes(w));
+  });
+  if(!found.length){searchResults.innerHTML='';if(noRes)noRes.style.display='flex'}
+  else{
+    if(noRes)noRes.style.display='none';
+    searchResults.innerHTML=found.map(p=>cardHTML(p,true)).join('');
+    searchResults.querySelectorAll('.product-card').forEach(el=>el.addEventListener('click',()=>{closeSearch();setTimeout(()=>openModal(+el.dataset.id),200)}));
+    observeReveal();
+  }
+});
+
+/* CARD HTML */
+function getBadge(p){
+  if(p.badge==='new')return`<span class="card-badge badge-new">${t('b_new')}</span>`;
+  if(p.badge==='sale'||p.oldPrice)return`<span class="card-badge badge-percent">${p.disc}${t('b_sale')}</span>`;
+  if(p.badge==='defect')return`<span class="card-badge badge-defect">${t('b_defect')}</span>`;
+  return'';
+}
+function cardHTML(p,small=false){
+  const wished=isWished(p.id);
+  return`<div class="product-card reveal" data-id="${p.id}">
+    <div class="card-img-wrap">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      ${getBadge(p)}
+      <button class="wish-btn card-wish-btn ${wished?'wished':''}" data-id="${p.id}" onclick="event.stopPropagation();toggleWish(${p.id})">${wished?'<i class="fas fa-heart"></i>':'<i class="far fa-heart"></i>'}</button>
+      <div class="card-overlay"><button class="card-overlay-btn">${t('details')}</button></div>
+    </div>
+    <div class="card-info">
+      <div class="card-name">${p.name}</div>
+      <div class="card-prices">
+        <span class="price-new">${fmt(p.price)}</span>
+        ${p.oldPrice?`<span class="price-old">${fmt(p.oldPrice)}</span>`:''}
+      </div>
+      ${!small?`<div class="card-sizes">${p.sizes.slice(0,4).map(s=>`<span class="size-tag">${s}</span>`).join('')}</div>`:''}
+    </div>
+  </div>`;
+}
+function renderGrid(id,prods){
+  const el=$(id);if(!el)return;
+  el.innerHTML=prods.map(p=>cardHTML(p)).join('');
+  el.querySelectorAll('.product-card').forEach((c,i)=>{
+    c.style.transitionDelay=(i%10)*.04+'s';
+    c.addEventListener('click',()=>openModal(+c.dataset.id));
+  });
+  observeReveal();
+}
+
+/* TABS */
+function renderNew(sub){
+  const map={shoes:newShoes,top:newTop,bottom:newBottom};
+  renderGrid('new-products-grid',(map[sub]||newShoes).slice(0,showAll.new?999:PAGE));
+}
+document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');activeTab=btn.dataset.tab;renderNew(activeTab);
+}));
+
+/* SEE ALL */
+function setupSeeAll(btnId,section){
+  const btn=$(btnId);if(!btn)return;
+  btn.addEventListener('click',e=>{
+    e.preventDefault();showAll[section]=true;btn.style.opacity='.4';btn.style.pointerEvents='none';
+    if(section==='new')renderNew(activeTab);
+    else if(section==='best')renderGrid('best-products-grid',bestSel);
+    else if(section==='sale')renderGrid('sale-products-grid',saleProd);
+    else if(section==='defect')renderGrid('defect-products-grid',defectProd);
+    showToast(t('show_all'));
+  });
+}
+
+/* CART */
+$('cart-btn').addEventListener('click',openCart);
+$('cart-icon-btn')?.addEventListener('click',openCart);
+$('close-cart').addEventListener('click',closeCart);
+cartOverlay.addEventListener('click',closeCart);
+$('clear-cart-btn')?.addEventListener('click',()=>{cart=[];saveCart();renderCart();showToast('Корзина очищена')});
+function openCart(){cartSidebar.classList.add('open');cartOverlay.classList.add('active');renderCart();document.body.style.overflow='hidden'}
+function closeCart(){cartSidebar.classList.remove('open');cartOverlay.classList.remove('active');document.body.style.overflow=''}
+function renderCart(){
+  updateCartCount();
+  if(!cart.length){cartItemsEl.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon"><i class="fas fa-shopping-bag"></i></div><p>${t('cart_empty')}</p><span>${t('cart_empty_sub')}</span></div>`;cartFooter.style.display='none';return}
+  cartFooter.style.display='block';
+  let total=0;
+  cartItemsEl.innerHTML=cart.map((item,i)=>{
+    total+=item.price*item.qty;
+    return`<div class="cart-item-row" id="cart-row-${i}">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}"/>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-size">${item.size}</div>
+        <div class="cart-item-bottom">
+          <div class="cart-qty-wrap">
+            <button class="cart-qty-btn" onclick="changeCartQty(${i},-1)">−</button>
+            <span class="cart-qty-val">${item.qty}</span>
+            <button class="cart-qty-btn" onclick="changeCartQty(${i},1)">+</button>
+          </div>
+          <div class="cart-item-price">${fmt(item.price*item.qty)}</div>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${i})"><i class="fas fa-trash-alt"></i><span>Удалить</span></button>
+    </div>`;
+  }).join('');
+  cartTotalEl.textContent=fmt(total);
+}
+function removeFromCart(i){
+  const row=document.getElementById('cart-row-'+i);
+  if(row){row.style.transition='all .3s ease';row.style.opacity='0';row.style.transform='translateX(60px)';setTimeout(()=>{cart.splice(i,1);saveCart();renderCart()},280)}
+  else{cart.splice(i,1);saveCart();renderCart()}
+}
+function changeCartQty(i,delta){cart[i].qty=Math.max(1,cart[i].qty+delta);saveCart();renderCart()}
+function addToCart(p,size,q){
+  const ex=cart.find(c=>c.id===p.id&&c.size===size);
+  if(ex)ex.qty+=q;else cart.push({id:p.id,name:p.name,price:p.price,img:p.img,size,qty:q});
+  saveCart();updateCartCount();showToast(t('add_ok'));
+  /* track order intent */
+  admTrackEvent('add_to_cart',{product:p.name,size,qty:q,price:p.price});
+}
+function saveCart(){localStorage.setItem('nikeuzz_cart',JSON.stringify(cart))}
+function updateCartCount(){
+  const total=cart.reduce((s,c)=>s+c.qty,0);
+  [cartCountEl,mobCartCount].forEach(el=>{if(!el)return;el.textContent=total;el.style.display=total>0?'flex':'none'});
+}
+$('checkout-btn').addEventListener('click',()=>{
+  if(!cart.length)return;
+  let msg=t('cart_order_msg')+'\n\n';
+  cart.forEach(item=>{msg+=`• ${item.name}\n  ${item.size} × ${item.qty} — ${fmt(item.price*item.qty)}\n\n`});
+  msg+=`ИТОГО: ${fmt(cart.reduce((s,c)=>s+c.price*c.qty,0))}`;
+  /* track order */
+  admTrackEvent('order',{items:cart,total:cart.reduce((s,c)=>s+c.price*c.qty,0)});
+  window.open(`${TG_LINK}?text=${encodeURIComponent(msg)}','_blank`);
+});
+
+/* MODAL */
+function openModal(id){
+  const p=ALL_PRODS.find(x=>x.id===id);if(!p)return;
+  currentProduct=p;qty=1;selectedSize='';
+  $('modal-img').src=p.img;
+  $('modal-title').textContent=p.name;
+  $('modal-new-price').textContent=fmt(p.price);
+  $('modal-old-price').textContent=p.oldPrice?fmt(p.oldPrice):'';
+  $('modal-discount').textContent=p.oldPrice?`-${p.disc}%`:'';
+  $('modal-discount').style.display=p.oldPrice?'inline':'none';
+  $('modal-desc').textContent=p.desc;
+  $('qty-val').textContent='1';
+  const badge=$('modal-badge');
+  if(p.badge==='new'){badge.textContent=t('b_new');badge.style.cssText='background:var(--dark);color:var(--white);border:1px solid var(--gold)'}
+  else if(p.badge==='sale'||p.oldPrice){badge.textContent=p.disc+t('b_sale');badge.style.cssText='background:var(--gold);color:var(--black)'}
+  else if(p.badge==='defect'){badge.textContent=t('b_defect');badge.style.cssText='background:var(--purple);color:var(--white)'}
+  else badge.textContent='';
+  $('modal-tags').innerHTML=p.badge==='defect'?`<span class="modal-tag">${t('b_defect')}</span>`:(p.badge==='sale'||p.oldPrice)?'<span class="modal-tag">SALE</span>':p.badge==='new'?`<span class="modal-tag">${t('b_new')}</span>`:'<span class="modal-tag">HIT</span>';
+  $('modal-sizes').innerHTML=p.sizes.map(s=>`<div class="modal-size" onclick="selectSize(this,'${s}')">${s}</div>`).join('');
+  const mw=$('modal-wish-btn');
+  if(mw){mw.className='modal-wish-btn'+(isWished(p.id)?' wished':'');mw.dataset.id=p.id;mw.innerHTML=isWished(p.id)?'<i class="fas fa-heart"></i>':'<i class="far fa-heart"></i>';mw.onclick=()=>toggleWish(p.id)}
+  productModal.classList.add('active');productOverlay.classList.add('active');document.body.style.overflow='hidden';productModal.scrollTop=0;
+}
+function selectSize(el,size){document.querySelectorAll('.modal-size').forEach(s=>s.classList.remove('selected'));el.classList.add('selected');selectedSize=size}
+$('close-modal').addEventListener('click',closeModal);
+productOverlay.addEventListener('click',closeModal);
+function closeModal(){productModal.classList.remove('active');productOverlay.classList.remove('active');document.body.style.overflow=''}
+$('qty-minus').addEventListener('click',()=>{if(qty>1){qty--;$('qty-val').textContent=qty}});
+$('qty-plus').addEventListener('click',()=>{qty++;$('qty-val').textContent=qty});
+$('modal-buy-btn').addEventListener('click',()=>{
+  if(!currentProduct)return;
+  if(!selectedSize&&currentProduct.sizes[0]!=='ONE SIZE'){showToast(t('pick_size'));return}
+  addToCart(currentProduct,selectedSize||currentProduct.sizes[0],qty);closeModal();
+});
+$('tg-order-btn').addEventListener('click',()=>{
+  if(!currentProduct)return;
+  const msg=`Привет! Хочу заказать:\n\n• ${currentProduct.name}\n  ${selectedSize||currentProduct.sizes[0]}\n  ${fmt(currentProduct.price)}`;
+  window.open(`${TG_LINK}?text=${encodeURIComponent(msg)}`,'_blank');
+});
+
+/* CAT BANNER */
+document.querySelectorAll('.cat-item').forEach(item=>item.addEventListener('click',()=>{
+  const sec=item.dataset.section||'new';
+  $('section-'+sec)?.scrollIntoView({behavior:'smooth'});
+}));
+
+/* ACCOUNT */
+$('account-btn').addEventListener('click',()=>window.open(TG_LINK,'_blank'));
+
+/* TOAST */
+function showToast(msg){toastMsg.textContent=msg;toast.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('show'),2600)}
+
+/* REVEAL */
+function observeReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*40);obs.unobserve(e.target)}});
+  },{threshold:.04,rootMargin:'0px 0px -25px 0px'});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+}
+
+/* SWIPE */
+(function(){
+  let sx=0,sy=0;
+  cartSidebar.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  cartSidebar.addEventListener('touchend',e=>{if(e.changedTouches[0].clientX-sx>70)closeCart()},{passive:true});
+  productModal.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});
+  productModal.addEventListener('touchend',e=>{if(e.changedTouches[0].clientY-sy>90&&productModal.scrollTop===0)closeModal()},{passive:true});
+})();
+
+/* IOS HEIGHT */
+function setVH(){document.documentElement.style.setProperty('--vh',window.innerHeight*.01+'px')}
+setVH();window.addEventListener('resize',setVH);
+document.addEventListener('touchstart',()=>{},{passive:true});
+
+/* BACK */
+history.pushState(null,'',location.href);
+window.addEventListener('popstate',()=>{
+  if(productModal.classList.contains('active')){closeModal();history.pushState(null,'',location.href)}
+  else if(cartSidebar.classList.contains('open')){closeCart();history.pushState(null,'',location.href)}
+  else if(mobileNav.classList.contains('open')){mobileNav.classList.remove('open');history.pushState(null,'',location.href)}
+  else if(searchOverlay.classList.contains('active')){closeSearch();history.pushState(null,'',location.href)}
+});
+
+/* ESC */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();closeCart();closeSearch();mobileNav.classList.remove('open')}
+});
+
+/* INIT */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderGrid('new-products-grid',newShoes.slice(0,PAGE));
+  renderGrid('best-products-grid',bestSel.slice(0,PAGE));
+  renderGrid('sale-products-grid',saleProd.slice(0,PAGE));
+  renderGrid('defect-products-grid',defectProd.slice(0,PAGE));
+  updateCartCount();
+  setupSeeAll('see-all-new','new');
+  setupSeeAll('see-all-best','best');
+  setupSeeAll('see-all-sale','sale');
+  setupSeeAll('see-all-defect','defect');
+  document.querySelectorAll('.section-header,.cat-item,.badge-item,.footer-col,.tg-banner-inner,.hero-stat').forEach(el=>el.classList.add('reveal'));
+  observeReveal();
+  applyLang();
+  /* track visit */
+  admTrackVisit();
+});
+</script>
+
+<!-- ============================================================
+     ADMIN PANEL SCRIPT
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+/* ── ADMIN CREDENTIALS ── */
+const ADM_LOGIN='shokirov7';
+const ADM_PASS='admin007';
+const ADM_KEY='nikeuzz_adm_auth';
+
+/* ── STORAGE: use localStorage as our "database" ── */
+function admGetData(){
+  return JSON.parse(localStorage.getItem('nikeuzz_analytics')||'{"visitors":[],"orders":[],"events":[]}');
+}
+function admSaveData(d){localStorage.setItem('nikeuzz_analytics',JSON.stringify(d))}
+
+/* ── TRACK VISIT (called on DOMContentLoaded) ── */
+function admTrackVisit(){
+  const d=admGetData();
+  const ua=navigator.userAgent;
+  const visitor={
+    id:'v'+Date.now()+Math.random().toString(36).substr(2,4),
+    ts:new Date().toISOString(),
+    ua,
+    browser:admGetBrowser(ua),
+    os:admGetOS(ua),
+    device:admGetDevice(ua),
+    brand:admGetBrand(ua),
+    model:admGetModel(ua),
+    lang:navigator.language||'unknown',
+    screen:screen.width+'×'+screen.height,
+    tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'unknown',
+    page:location.pathname,
+    ref:document.referrer||'direct',
+    sid:admGetSession(),
+  };
+  d.visitors.push(visitor);
+  if(d.visitors.length>5000)d.visitors=d.visitors.slice(-5000);
+  admSaveData(d);
+}
+
+/* ── TRACK EVENT ── */
+function admTrackEvent(type,data){
+  const db=admGetData();
+  db.events.push({id:'e'+Date.now(),ts:new Date().toISOString(),type,data,sid:admGetSession()});
+  if(db.events.length>2000)db.events=db.events.slice(-2000);
+  /* if order, also push to orders */
+  if(type==='order'){
+    db.orders.push({id:'o'+Date.now(),ts:new Date().toISOString(),items:data.items||[],total:data.total||0,sid:admGetSession()});
+    if(db.orders.length>2000)db.orders=db.orders.slice(-2000);
+  }
+  admSaveData(db);
+}
+
+/* ── SESSION ── */
+function admGetSession(){
+  let s=sessionStorage.getItem('nkuzz_sid');
+  if(!s){s='s'+Date.now()+Math.random().toString(36).substr(2,6);sessionStorage.setItem('nkuzz_sid',s)}
+  return s;
+}
+
+/* ── UA PARSERS ── */
+function admGetBrowser(ua){
+  if(/Edg\//.test(ua))return'Edge';
+  if(/OPR\/|Opera/.test(ua))return'Opera';
+  if(/Samsung/.test(ua))return'Samsung';
+  if(/Firefox\//.test(ua))return'Firefox';
+  if(/Chrome\//.test(ua))return'Chrome';
+  if(/Safari\//.test(ua))return'Safari';
+  return'Other';
+}
+function admGetOS(ua){
+  if(/Windows NT 10/.test(ua))return'Windows 10';
+  if(/Windows NT 11/.test(ua))return'Windows 11';
+  if(/Windows/.test(ua))return'Windows';
+  if(/Android (\d+)/.test(ua))return'Android '+ua.match(/Android (\d+)/)[1];
+  if(/iPhone OS ([\d_]+)/.test(ua))return'iOS '+ua.match(/iPhone OS ([\d_]+)/)[1].replace(/_/g,'.');
+  if(/iPad OS ([\d_]+)/.test(ua))return'iPadOS '+ua.match(/iPad OS ([\d_]+)/)[1].replace(/_/g,'.');
+  if(/Mac OS X/.test(ua))return'macOS';
+  if(/Linux/.test(ua))return'Linux';
+  return'Unknown';
+}
+function admGetDevice(ua){
+  if(/iPad/.test(ua))return'tablet';
+  if(/Mobi|Android|iPhone|iPod/.test(ua))return'mobile';
+  return'desktop';
+}
+function admGetBrand(ua){
+  if(/iPhone|iPad|Mac/.test(ua))return'Apple';
+  if(/Samsung/.test(ua))return'Samsung';
+  if(/Xiaomi|Redmi|MIUI/.test(ua))return'Xiaomi';
+  if(/Huawei|HUAWEI/.test(ua))return'Huawei';
+  if(/OPPO/.test(ua))return'OPPO';
+  if(/vivo/.test(ua))return'Vivo';
+  if(/OnePlus/.test(ua))return'OnePlus';
+  if(/Realme/.test(ua))return'Realme';
+  if(/Nokia/.test(ua))return'Nokia';
+  if(/LG/.test(ua))return'LG';
+  if(/Pixel/.test(ua))return'Google';
+  if(/Windows/.test(ua))return'PC';
+  return'Unknown';
+}
+function admGetModel(ua){
+  let m;
+  if((m=ua.match(/iPhone(\d+,\d+)/)))return'iPhone '+m[1];
+  if((m=ua.match(/SM-([A-Z0-9]+)/)))return'Samsung '+m[1];
+  if((m=ua.match(/Redmi ([^;)]+)/)))return'Redmi '+m[1];
+  if((m=ua.match(/HUAWEI ([A-Z0-9\-]+)/)))return m[1];
+  if((m=ua.match(/Pixel ([0-9a-zA-Z ]+)/)))return'Pixel '+m[1];
+  return'—';
+}
+
+/* ── ADMIN PANEL OPEN/CLOSE ── */
+function openAdminPanel(){
+  const overlay=$('admin-overlay');
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  /* check if already logged in */
+  if(localStorage.getItem(ADM_KEY)==='yes'){
+    $('adm-login').style.display='none';
+    $('adm-main').classList.add('open');
+    admLoadStats();
+    admStartRefresh();
+  } else {
+    $('adm-login').style.display='flex';
+    $('adm-main').classList.remove('open');
+  }
+}
+function closeAdminPanel(){
+  $('admin-overlay').classList.remove('open');
+  document.body.style.overflow='';
+  admStopRefresh();
+}
+/* ESC closes admin too */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('admin-overlay').classList.contains('open'))closeAdminPanel();
+});
+
+/* ── ADMIN LOGIN ── */
+function admDoLogin(){
+  const login=$('adm-login-input').value.trim();
+  const pass=$('adm-pass-input').value.trim();
+  const err=$('adm-login-err');
+  err.style.display='none';
+  if(login===ADM_LOGIN&&pass===ADM_PASS){
+    localStorage.setItem(ADM_KEY,'yes');
+    $('adm-login').style.display='none';
+    $('adm-main').classList.add('open');
+    admLoadStats();
+    admStartRefresh();
+  } else {
+    err.style.display='block';
+    err.textContent='Неверный логин или пароль';
+    $('adm-pass-input').value='';
+  }
+}
+$('adm-login-input')?.addEventListener('keydown',e=>{if(e.key==='Enter')admDoLogin()});
+$('adm-pass-input')?.addEventListener('keydown',e=>{if(e.key==='Enter')admDoLogin()});
+
+function admLogout(){
+  localStorage.removeItem(ADM_KEY);
+  $('adm-login').style.display='flex';
+  $('adm-main').classList.remove('open');
+  $('adm-login-input').value='';
+  $('adm-pass-input').value='';
+}
+
+/* ── AUTO REFRESH ── */
+let admRefreshTimer=null;
+function admStartRefresh(){admRefreshTimer=setInterval(admLoadStats,15000)}
+function admStopRefresh(){clearInterval(admRefreshTimer)}
+
+/* ── TABS ── */
+let admCurrentTab='dashboard';
+function admTab(name,btn){
+  admCurrentTab=name;
+  document.querySelectorAll('.adm-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  admRenderTab(name);
+}
+
+/* ── CHARTS REGISTRY ── */
+const admCharts={};
+function admChart(id,type,labels,datasets,opts={}){
+  if(admCharts[id])admCharts[id].destroy();
+  const ctx=document.getElementById(id)?.getContext('2d');
+  if(!ctx)return;
+  admCharts[id]=new Chart(ctx,{type,data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#888',font:{family:'Montserrat',size:10}},position:opts.legendPos||'top'}},...(type==='line'||type==='bar'?{scales:{x:{ticks:{color:'#555',font:{size:9}},grid:{color:'rgba(255,255,255,0.03)'}},y:{ticks:{color:'#555',font:{size:9}},grid:{color:'rgba(255,255,255,0.04)'}}}}:{})}});
+}
+
+/* ── LOAD STATS ── */
+function admLoadStats(){
+  const db=admGetData();
+  admRenderTab(admCurrentTab,db);
+}
+
+function admRenderTab(tab,db){
+  if(!db)db=admGetData();
+  if(tab==='dashboard')admRenderDashboard(db);
+  else if(tab==='visitors')admRenderVisitors(db);
+  else if(tab==='orders')admRenderOrders(db);
+  else if(tab==='devices')admRenderDevices(db);
+}
+
+/* ── HELPERS ── */
+function admFmt(n){return n.toLocaleString('ru-RU')+' сум'}
+function admTimeAgo(ts){
+  const s=Math.floor((Date.now()-new Date(ts))/1000);
+  if(s<60)return s+' сек назад';
+  if(s<3600)return Math.floor(s/60)+' мин назад';
+  if(s<86400)return Math.floor(s/3600)+' ч назад';
+  return new Date(ts).toLocaleDateString('ru-RU');
+}
+function admLocalTime(ts){return new Date(ts).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function admToday(){return new Date().toISOString().split('T')[0]}
+function admCount(arr,key){
+  const m={};arr.forEach(x=>{const v=x[key]||'Unknown';m[v]=(m[v]||0)+1});return m;
+}
+function admLast14Days(){
+  const days=[];
+  for(let i=13;i>=0;i--){
+    const d=new Date(Date.now()-i*86400000).toISOString().split('T')[0];
+    days.push(d);
+  }
+  return days;
+}
+
+/* ── DASHBOARD ── */
+function admRenderDashboard(db){
+  const v=db.visitors||[];
+  const o=db.orders||[];
+  const today=admToday();
+  const weekAgo=new Date(Date.now()-7*86400000);
+  const monthAgo=new Date(Date.now()-30*86400000);
+
+  const todayV=v.filter(x=>x.ts.startsWith(today)).length;
+  const weekV=v.filter(x=>new Date(x.ts)>=weekAgo).length;
+  const monthV=v.filter(x=>new Date(x.ts)>=monthAgo).length;
+  const uniqueSess=new Set(v.map(x=>x.sid)).size;
+  const todayO=o.filter(x=>x.ts.startsWith(today)).length;
+  const totalRev=o.reduce((s,x)=>s+(x.total||0),0);
+  const todayRev=o.filter(x=>x.ts.startsWith(today)).reduce((s,x)=>s+(x.total||0),0);
+
+  $('adm-body').innerHTML=`
+    <div class="adm-stats">
+      <div class="adm-card"><div class="adm-card-icon"><i class="fas fa-eye"></i></div><div class="adm-val">${v.length.toLocaleString()}</div><div class="adm-lbl">Всего посетителей</div><div class="adm-sub"><i class="fas fa-arrow-up"></i> Сегодня: ${todayV}</div></div>
+      <div class="adm-card"><div class="adm-card-icon g"><i class="fas fa-users"></i></div><div class="adm-val">${uniqueSess.toLocaleString()}</div><div class="adm-lbl">Уникальных сессий</div><div class="adm-sub gr">Неделя: ${weekV} / Месяц: ${monthV}</div></div>
+      <div class="adm-card"><div class="adm-card-icon b"><i class="fas fa-shopping-bag"></i></div><div class="adm-val">${o.length}</div><div class="adm-lbl">Всего заказов</div><div class="adm-sub"><i class="fas fa-arrow-up"></i> Сегодня: ${todayO}</div></div>
+      <div class="adm-card"><div class="adm-card-icon r"><i class="fas fa-coins"></i></div><div class="adm-val">${totalRev>0?(totalRev/1000000).toFixed(1)+'M':'0'}</div><div class="adm-lbl">Выручка (млн сум)</div><div class="adm-sub gr">Сегодня: ${admFmt(todayRev)}</div></div>
+    </div>
+    <div class="adm-charts">
+      <div class="adm-chart-box"><h3><i class="fas fa-chart-area" style="color:var(--gold);margin-right:.3rem"></i>Посещаемость за 14 дней</h3><div class="adm-chart-wrap"><canvas id="adm-line-chart"></canvas></div></div>
+      <div class="adm-chart-box"><h3><i class="fas fa-mobile-alt" style="color:var(--gold);margin-right:.3rem"></i>Устройства</h3><div class="adm-chart-wrap"><canvas id="adm-device-chart"></canvas></div></div>
+    </div>
+    <div class="adm-pies">
+      <div class="adm-pie-box"><h3>Браузеры</h3><div class="adm-pie-wrap"><canvas id="adm-browser-chart"></canvas></div></div>
+      <div class="adm-pie-box"><h3>Операционные системы</h3><div class="adm-pie-wrap"><canvas id="adm-os-chart"></canvas></div></div>
+    </div>
+    <div class="adm-chart-box" style="margin-bottom:1rem"><h3><i class="fas fa-tag" style="color:var(--gold);margin-right:.3rem"></i>Марки устройств</h3><div id="adm-brands" style="margin-top:.5rem"></div></div>
+    <div class="adm-table-box">
+      <div class="adm-table-head"><h3>Последние посетители</h3><span class="adm-cnt-badge">${v.length}</span></div>
+      <div style="overflow-x:auto">${admVisitorsTable(v.slice(-20).reverse())}</div>
+    </div>
+  `;
+
+  /* Build charts */
+  const days=admLast14Days();
+  const dayVisits=days.map(d=>v.filter(x=>x.ts.startsWith(d)).length);
+  const dayOrders=days.map(d=>o.filter(x=>x.ts.startsWith(d)).length);
+  admChart('adm-line-chart','line',days.map(d=>d.slice(5)),[
+    {label:'Посетители',data:dayVisits,borderColor:'#c9a84c',backgroundColor:'rgba(201,168,76,.1)',fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#c9a84c'},
+    {label:'Заказы',data:dayOrders,borderColor:'#2ec27e',backgroundColor:'rgba(46,194,126,.08)',fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#2ec27e'}
+  ],{legendPos:'top'});
+
+  const devices=admCount(v,'device');
+  admPie('adm-device-chart',devices);
+  admPie('adm-browser-chart',admCount(v,'browser'));
+  admPie('adm-os-chart',admCount(v,'os'));
+
+  /* Brands bar */
+  const brands=admCount(v,'brand');
+  const maxB=Math.max(...Object.values(brands),1);
+  $('adm-brands').innerHTML=Object.entries(brands).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([name,cnt])=>`
+    <div class="adm-brand-row">
+      <div class="adm-brand-name">${name}</div>
+      <div class="adm-bar-wrap"><div class="adm-bar" style="width:${Math.round(cnt/maxB*100)}%"></div></div>
+      <div class="adm-bar-cnt">${cnt}</div>
+    </div>`).join('');
+}
+
+function admPie(id,dataObj){
+  if(admCharts[id])admCharts[id].destroy();
+  const ctx=document.getElementById(id)?.getContext('2d');
+  if(!ctx)return;
+  const labels=Object.keys(dataObj),values=Object.values(dataObj);
+  admCharts[id]=new Chart(ctx,{type:'doughnut',data:{labels,datasets:[{data:values,backgroundColor:['#c9a84c','#2aabee','#2ec27e','#e63946','#7b2d8b','#f0cc70','#9a7a2e','#555'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#888',font:{family:'Montserrat',size:10}},position:'right'}}}});
+}
+
+/* ── VISITORS ── */
+function admRenderVisitors(db){
+  const v=(db.visitors||[]).slice(-100).reverse();
+  $('adm-body').innerHTML=`
+    <div class="adm-table-box">
+      <div class="adm-table-head"><h3><i class="fas fa-users" style="margin-right:.3rem"></i>Все посетители</h3><span class="adm-cnt-badge">${db.visitors?.length||0}</span></div>
+      <div style="overflow-x:auto">${admVisitorsTable(v)}</div>
+    </div>`;
+}
+function admVisitorsTable(v){
+  if(!v.length)return`<div class="adm-empty"><i class="fas fa-users"></i><p>Посетителей пока нет</p></div>`;
+  return`<table class="adm-tbl">
+    <thead><tr><th>#</th><th>Время</th><th>Браузер</th><th>ОС</th><th>Устройство</th><th>Марка</th><th>Модель</th><th>Язык</th><th>Экран</th><th>Часовой пояс</th><th>Откуда</th></tr></thead>
+    <tbody>${v.map((x,i)=>`<tr>
+      <td class="adm-time">${i+1}</td>
+      <td><div style="font-size:.62rem">${admLocalTime(x.ts)}</div><div class="adm-time">${admTimeAgo(x.ts)}</div></td>
+      <td style="color:var(--text)">${x.browser||'—'}</td>
+      <td style="color:var(--text)">${x.os||'—'}</td>
+      <td><span class="adm-device-badge badge-${x.device||'desktop'}">${x.device||'desktop'}</span></td>
+      <td style="color:var(--white);font-weight:600">${x.brand!=='Unknown'?x.brand:'<span style="color:var(--gray2)">—</span>'}</td>
+      <td style="color:var(--text)">${x.model&&x.model!=='—'?x.model:'—'}</td>
+      <td style="color:var(--gray);font-size:.6rem">${x.lang||'—'}</td>
+      <td style="color:var(--gray);font-size:.6rem">${x.screen||'—'}</td>
+      <td style="color:var(--gray);font-size:.6rem">${x.tz||'—'}</td>
+      <td style="color:var(--gray);font-size:.58rem;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x.ref||'direct'}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+/* ── ORDERS ── */
+function admRenderOrders(db){
+  const o=(db.orders||[]).slice(-50).reverse();
+  const totalRev=db.orders?.reduce((s,x)=>s+(x.total||0),0)||0;
+  const today=admToday();
+  const todayO=(db.orders||[]).filter(x=>x.ts.startsWith(today));
+  $('adm-body').innerHTML=`
+    <div class="adm-stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:1rem">
+      <div class="adm-card"><div class="adm-card-icon"><i class="fas fa-shopping-bag"></i></div><div class="adm-val">${db.orders?.length||0}</div><div class="adm-lbl">Всего заказов</div></div>
+      <div class="adm-card"><div class="adm-card-icon g"><i class="fas fa-calendar-day"></i></div><div class="adm-val">${todayO.length}</div><div class="adm-lbl">Сегодня</div></div>
+      <div class="adm-card"><div class="adm-card-icon r"><i class="fas fa-coins"></i></div><div class="adm-val">${totalRev>0?(totalRev/1000000).toFixed(1)+'M':'0'}</div><div class="adm-lbl">Общая выручка</div></div>
+    </div>
+    <div class="adm-table-box">
+      <div class="adm-table-head"><h3>Заказы</h3><span class="adm-cnt-badge">${db.orders?.length||0}</span></div>
+      <div style="padding:.8rem 1.1rem">${o.length?o.map(x=>`<div class="adm-order-item">
+        <div style="flex:1">
+          <div class="adm-order-id">ID: ${x.id} &nbsp;·&nbsp; ${admLocalTime(x.ts)} &nbsp;·&nbsp; Сессия: ${x.sid||'—'}</div>
+          <div class="adm-order-total">${admFmt(x.total||0)}</div>
+          <div style="margin-top:.3rem">${(x.items||[]).map(it=>`<span class="adm-order-tag">${it.name||it} [${it.size||''}] ×${it.qty||1}</span>`).join('')}</div>
+        </div>
+        <div class="adm-time">${admTimeAgo(x.ts)}</div>
+      </div>`).join(''):`<div class="adm-empty"><i class="fas fa-shopping-bag"></i><p>Заказов пока нет</p></div>`}</div>
+    </div>`;
+}
+
+/* ── DEVICES ── */
+function admRenderDevices(db){
+  const v=db.visitors||[];
+  $('adm-body').innerHTML=`
+    <div class="adm-pies" style="margin-bottom:1rem">
+      <div class="adm-pie-box"><h3>Типы устройств</h3><div class="adm-pie-wrap"><canvas id="adm-dev2"></canvas></div></div>
+      <div class="adm-pie-box"><h3>Операционные системы</h3><div class="adm-pie-wrap"><canvas id="adm-os2"></canvas></div></div>
+    </div>
+    <div class="adm-chart-box" style="margin-bottom:1rem"><h3>Марки устройств</h3><div id="adm-brands2" style="margin-top:.5rem"></div></div>
+    <div class="adm-table-box">
+      <div class="adm-table-head"><h3>Детали устройств</h3><span class="adm-cnt-badge">${v.length}</span></div>
+      <div style="overflow-x:auto"><table class="adm-tbl">
+        <thead><tr><th>Время</th><th>Браузер</th><th>ОС</th><th>Тип</th><th>Марка</th><th>Модель</th><th>Экран</th><th>Язык</th></tr></thead>
+        <tbody>${v.slice(-80).reverse().map(x=>`<tr>
+          <td class="adm-time">${admLocalTime(x.ts)}</td>
+          <td style="color:var(--text)">${x.browser||'—'}</td>
+          <td style="color:var(--text)">${x.os||'—'}</td>
+          <td><span class="adm-device-badge badge-${x.device||'desktop'}">${x.device||'desktop'}</span></td>
+          <td style="color:var(--white);font-weight:600">${x.brand!=='Unknown'?x.brand:'—'}</td>
+          <td style="color:var(--text)">${x.model&&x.model!=='—'?x.model:'—'}</td>
+          <td style="color:var(--gray);font-size:.6rem">${x.screen||'—'}</td>
+          <td style="color:var(--gray);font-size:.6rem">${x.lang||'—'}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  admPie('adm-dev2',admCount(v,'device'));
+  admPie('adm-os2',admCount(v,'os'));
+  const brands=admCount(v,'brand');
+  const maxB=Math.max(...Object.values(brands),1);
+  $('adm-brands2').innerHTML=Object.entries(brands).sort((a,b)=>b[1]-a[1]).map(([name,cnt])=>`
+    <div class="adm-brand-row">
+      <div class="adm-brand-name">${name}</div>
+      <div class="adm-bar-wrap"><div class="adm-bar" style="width:${Math.round(cnt/maxB*100)}%"></div></div>
+      <div class="adm-bar-cnt">${cnt}</div>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
